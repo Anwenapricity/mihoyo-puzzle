@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+/dist/
+.npm-cache/
+.vite/
+*.tsbuildinfo
+
+# Local source artwork. Keep public/art/ and src/banks.json tracked.
+/test_images/
+/banks/
+
+# Local machine settings and secrets
+/AGENTS.md
+.env
+.env.*
+!.env.example
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs, Python cache and browser test output
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+coverage/
+test-results/
+playwright-report/
+/home[0-9]*.jpg
+/play[0-9]*.jpg
+/summary[0-9]*.jpg

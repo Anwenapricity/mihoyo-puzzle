@@ -1,0 +1,43 @@
+[
+  {
+    "title": "原神",
+    "pictures": [
+      {
+        "name": "叶洛亚",
+        "src": "./art/原神/叶洛亚.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "多莉",
+        "src": "./art/原神/多莉.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "奥黛塔",
+        "src": "./art/原神/奥黛塔.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "提纳里",
+        "src": "./art/原神/提纳里.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "那维莱特",
+        "src": "./art/原神/那维莱特.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "钟离",
+        "src": "./art/原神/钟离.webp",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  }
+]
