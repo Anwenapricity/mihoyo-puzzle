@@ -42,12 +42,16 @@ export function names(bank: Bank) {
   return [...new Set(bank.pictures.map(pic=>pic.name))]
 }
 
-export function makeRound(bank: Bank, level:typeof levels[number]) {
+export function drawPictures(bank: Bank) {
+  return shuffle(names(bank)).slice(0,10).map(name=>
+    shuffle(bank.pictures.filter(p=>p.name===name))[0])
+}
+
+export function makeRound(bank: Bank, level:typeof levels[number], pictures:Bank['pictures']) {
   const all = names(bank)
-  return shuffle(all).slice(0,10).map(name=>{
-    const pic=shuffle(bank.pictures.filter(p=>p.name===name))[0]
-    const others=shuffle(all.filter(n=>n!==name)).slice(0,3)
-    return { ...pic, options: shuffle([name,...others]), x:Math.random(), y:Math.random(),
+  return pictures.map(pic=>{
+    const others=shuffle(all.filter(n=>n!==pic.name)).slice(0,3)
+    return { ...pic, options: shuffle([pic.name,...others]), x:Math.random(), y:Math.random(),
       zoom:level.min+Math.random()*(level.max-level.min) }
   })
 }

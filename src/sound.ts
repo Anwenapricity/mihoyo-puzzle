@@ -31,10 +31,12 @@ function load(ctx: BaseAudioContext, cue: Cue) {
 }
 
 // Preload on the playback context, even if autoplay policy suspends it.
-try {
-  context = new AudioContext({latencyHint:'interactive'})
-  for (const cue of cues) load(context,cue)
-} catch { /* Retry on the first gesture if context creation was blocked. */ }
+export function preloadSounds() {
+  try {
+    context ??= new AudioContext({latencyHint:'interactive'})
+    for (const cue of cues) load(context,cue)
+  } catch { /* Retry on the first gesture if context creation was blocked. */ }
+}
 
 function prepareOutput() {
   if (muted || !window.AudioContext) return

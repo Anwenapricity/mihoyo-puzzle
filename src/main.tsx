@@ -1,11 +1,18 @@
-import {useState, useEffect, useRef} from 'react'
+import {useState, useEffect, useRef, useMemo} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Trophy, CircleHelp, ChevronDown, ArrowRight, ChevronLeft, ChevronRight, Layers, X, Flame, House, RotateCcw, Check, Copy, Infinity as Unlimited, Images} from 'lucide-react'
 import banks from './banks.json'
-import {levels, verdict, makeRound, framing, names} from './game'
+import {levels, verdict, drawPictures, makeRound, framing, names} from './game'
 import './style.css'
 import {Volume2, VolumeX} from 'lucide-react'
-import {isMuted, play, setMuted} from './sound'
+import {isMuted, play, setMuted, preloadSounds} from './sound'
+
+function warm(src:string) {
+  const img=new Image()
+  img.fetchPriority='low'
+  img.src=src
+  return img
+}
 
 type RecordItem={score:number, hits:number, date:string}
 type Modal='copy'|'help'|'exit'|'history'|'banks'|'image'|null
@@ -66,6 +73,9 @@ function App(){
   const [failed,setFailed]=useState(false)
   const [attempt,setAttempt]=useState(0)
   const q=round[index], result=answers[index]
+  const playing=!!q
+  const upcoming=useMemo(()=>playing ? [] : drawPictures(bank),[bank,playing])
+  const [shown,setShown]=useState('')
   const total=answers.reduce((a,b)=>a+b.earned,0)
   const streak=answers.length-1-answers.findLastIndex(a=>a.earned===0)
   const hits=answers.filter(a=>a.earned).length
@@ -87,7 +97,7 @@ function App(){
   }
   function start(){
     play('start')
-    setCopied(false);setRound(makeRound(bank,level));setAnswers([]);resetQuestion(0)
+    setCopied(false);setRound(makeRound(bank,level,upcoming));setAnswers([]);resetQuestion(0)
   }
   function next(){
     if(index===round.length-1){
@@ -106,8 +116,25 @@ function App(){
   }
   function home(){setRound([]);setModal(null);setAnswers([])}
   useEffect(()=>{
-    if(round[index+1]) new Image().src=round[index+1].src
-  },[round,index])
+    preloadSounds()
+    if(import.meta.env.PROD && 'serviceWorker' in navigator)
+      void navigator.serviceWorker.register('./art-cache.js').catch(()=>{})
+  },[])
+  useEffect(()=>{
+    if(upcoming.length) warm(upcoming[0].src)
+  },[upcoming])
+  useEffect(()=>{
+    if(round.length || shown!==portrait.src) return
+    const timer=setTimeout(()=>{
+      for(const offset of [1,-1])
+        warm(gallery[(slide+offset+gallery.length)%gallery.length].src)
+    },1500)
+    return ()=>clearTimeout(timer)
+  },[round,shown,portrait.src,slide,bank])
+  useEffect(()=>{
+    if(!loaded || !q) return
+    for(const pic of round.slice(index+1,index+3)) warm(pic.src)
+  },[round,index,loaded])
   return <div className="game" onClickCapture={event=>{
     const button=(event.target as Element).closest('button')
     if(!button || button.disabled || button.matches('.sound,main .gold,.choices button,.board button:not(.zoom,.retry)'))return
@@ -145,7 +172,8 @@ function App(){
               opacity:.3+i%4*.15
             }}/>)}
           </div>
-          <img key={portrait.src} src={portrait.src} alt={portrait.name}/>
+          <img key={portrait.src} src={portrait.src} alt={portrait.name} fetchPriority="high"
+            onLoad={()=>setShown(portrait.src)}/>
         </div>
         <div className="pager">
           <button aria-label="上一张" onClick={()=>setSlide((slide+gallery.length-1)%gallery.length)}><ChevronLeft/></button>
@@ -161,7 +189,7 @@ function App(){
       </div>
       <div className={'board'+(result?' full':'')} key={index} style={{gridTemplate:"repeat("+size+",1fr) / repeat("+size+",1fr)"}}>
         <div className="picture">
-          <img key={attempt} src={q.src} draggable={false} alt={result?q.name:''} style={framing(q,!!result)}
+          <img key={attempt} src={q.src} fetchPriority="high" draggable={false} alt={result?q.name:''} style={framing(q,!!result)}
             onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>
         </div>
         {Array.from({length:points.length},(_,i)=><button key={i} aria-label={'翻开第'+(i+1)+'格'}

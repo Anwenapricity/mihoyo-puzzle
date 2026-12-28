@@ -13,6 +13,13 @@ try {
     page.on('pageerror',e=>errors.push(e.message))
     const $=s=>page.locator(s)
     await page.addInitScript(()=>{
+      window.preloaded=[]
+      const NativeImage=window.Image
+      window.Image=function(...args){
+        const img=new NativeImage(...args)
+        window.preloaded.push(img)
+        return img
+      }
       window.played=[]
       window.decoded=0
       const decode=BaseAudioContext.prototype.decodeAudioData
@@ -43,6 +50,7 @@ try {
       }
     })
     await page.goto(server.resolvedUrls.local[0])
+    await page.waitForFunction(()=>navigator.serviceWorker.controller)
     await page.waitForFunction(()=>window.decoded===9)
     assert.deepEqual(await page.evaluate(()=>window.played),[])
     const portrait=()=>$('.art img').getAttribute('src')
@@ -81,10 +89,17 @@ try {
     await $('nav button').last().click()
     await $('.close').click()
     assert.equal(await portrait(),beforeHelp)
+    const prepared=await page.evaluate(()=>window.preloaded.splice(0)[0].src)
     await $('.intro .gold').click()
+    assert.equal(await $('.board img').evaluate(img=>img.src),prepared)
+    await page.waitForFunction(()=>window.preloaded.slice(-2).every(img=>img.naturalWidth)
+      && window.preloaded.length>=2)
+    const nextTwo=await page.evaluate(()=>window.preloaded.slice(-2).map(img=>img.src))
+    await page.waitForFunction(async url=>!!(await caches.match(url)),nextTwo[0])
     const seen=new Set()
     for(let i=0;i<10;i++){
       const tiles=$('.board button')
+      if(i===1||i===2) assert.equal(await $('.board img').evaluate(img=>img.src),nextTwo[i-1])
       assert.equal(await tiles.count(),size*size)
       assert(await $('.choices button').first().isDisabled())
       const box=await $('.board').boundingBox()
@@ -100,20 +115,23 @@ try {
       if(i===0){
         // A covered edge must look identical with a black or white picture behind it.
         await page.mouse.move(0,0)
+        await $('.board').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)))
         const clip={x:box.x+box.width-12,y:box.y,width:16,height:box.height}
         const override=await page.addStyleTag({content:'.picture{background:black}.picture img{visibility:hidden}'})
-        const edge=async()=>{
-          let previous=await page.screenshot({clip})
-          for(let frame=0;frame<5;frame++){
-            const current=await page.screenshot({clip})
-            if(current.equals(previous))return current
-            previous=current
-          }
-          throw new Error('board edge did not stabilize')
-        }
-        const dark=await edge()
+        const dark=await page.screenshot({clip})
         await override.evaluate(el=>el.textContent='.picture{background:white}.picture img{visibility:hidden}')
-        assert(dark.equals(await edge()),'picture visible on the right edge')
+        const light=await page.screenshot({clip})
+        // GPU gradient dithering can differ by two levels across frames.
+        const delta=await page.evaluate(async images=>{
+          const [a,b]=await Promise.all(images.map(async bytes=>{
+            const bitmap=await createImageBitmap(new Blob([new Uint8Array(bytes)],{type:'image/png'}))
+            const ctx=new OffscreenCanvas(bitmap.width,bitmap.height).getContext('2d')
+            ctx.drawImage(bitmap,0,0)
+            return ctx.getImageData(0,0,bitmap.width,bitmap.height).data
+          }))
+          return a.reduce((max,v,j)=>Math.max(max,Math.abs(v-b[j])),0)
+        },[Array.from(dark),Array.from(light)])
+        assert(delta<=2,'picture visible on the right edge: '+delta)
         await override.evaluate(el=>el.remove())
       }
       assert.equal(await $('.info strong').textContent(),i===2?'80':i===1?String(second):'1000')
