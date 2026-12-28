@@ -4,6 +4,8 @@ import {Trophy, CircleHelp, ChevronDown, ArrowRight, ChevronLeft, ChevronRight, 
 import banks from './banks.json'
 import {levels, verdict, makeRound, framing, names} from './game'
 import './style.css'
+import {Volume2, VolumeX} from 'lucide-react'
+import {isMuted, play, setMuted} from './sound'
 
 type RecordItem={score:number, hits:number, date:string}
 type Modal='copy'|'help'|'exit'|'history'|'banks'|'image'|null
@@ -26,6 +28,11 @@ function Star(){
   </svg>
 }
 function App(){
+  const [silent,setSilent]=useState(isMuted)
+  function toggleSound(){
+    setMuted(!silent)
+    setSilent(!silent)
+  }
   const [bank,setBank]=useState(banks[0])
   const count=Math.min(10,names(bank).length)
   const [level,setLevel]=useState(levels[1])
@@ -41,8 +48,16 @@ function App(){
   const dialog=useRef<HTMLDialogElement>(null)
   useEffect(()=>{if(modal) dialog.current?.showModal(); else dialog.current?.close()},[modal])
   const gallery=[...bank.pictures].reverse()
-  const [slide,setSlide]=useState(0)
+  const [slide,setSlide]=useState(()=>{
+    let previous: string|null=null
+    try { previous=sessionStorage.getItem('shiying:lastPortrait') } catch { /* Storage unavailable */ }
+    const choices=gallery.map((_,i)=>i).filter(i=>gallery[i].src!==previous)
+    return choices[Math.floor(Math.random()*choices.length)]??0
+  })
   const portrait=gallery[slide]
+  useEffect(()=>{
+    try { sessionStorage.setItem('shiying:lastPortrait',portrait.src) } catch { /* Storage unavailable */ }
+  },[portrait.src])
   const [round,setRound]=useState<ReturnType<typeof makeRound>>([])
   const [index,setIndex]=useState(0)
   const [tiles,setTiles]=useState<number[]>([])
@@ -71,29 +86,40 @@ function App(){
     setIndex(i);setTiles([]);setLoaded(false);setFailed(false)
   }
   function start(){
+    play('start')
     setCopied(false);setRound(makeRound(bank,level));setAnswers([]);resetQuestion(0)
   }
   function next(){
     if(index===round.length-1){
+      play(total===count*1000?'perfect':'finish')
       setAward(verdict(total,count))
       const list=[{score:total,hits,date:new Date().toLocaleDateString()},...records]
       setRecords(list)
       try{localStorage.setItem(key,JSON.stringify(list));setSaved(true)}catch{setSaved(false)}
-    }
+    } else play('turn')
     resetQuestion(index+1)
   }
   function choose(choice:string){
     if(result||!tiles.length)return
+    play(q.name===choice?'correct':'wrong')
     setAnswers([...answers,{choice,earned:q.name===choice?available:0,used:tiles.length}])
   }
   function home(){setRound([]);setModal(null);setAnswers([])}
   useEffect(()=>{
     if(round[index+1]) new Image().src=round[index+1].src
   },[round,index])
-  return <>
+  return <div className="game" onClickCapture={event=>{
+    const button=(event.target as Element).closest('button')
+    if(!button || button.disabled || button.matches('.sound,main .gold,.choices button,.board button:not(.zoom,.retry)'))return
+    play(button.matches('.levels button,dialog .bank,.pager button')?'select':'tap')
+  }}>
     <header>
-      <button className="brand" onClick={()=>q?setModal('exit'):home()}><img src="./mark.svg" alt=""/>翻一格</button>
+      <button className="brand" onClick={()=>q?setModal('exit'):home()}><img src="./mark.svg" alt=""/>识图局</button>
       <nav>
+        <button className="sound" aria-label="音效" aria-pressed={!silent}
+          title={silent?'开启音效':'关闭音效'} onClick={toggleSound}>
+          {silent?<VolumeX/>:<Volume2/>}
+        </button>
         <button onClick={()=>setModal('history')}><Trophy/>最高分 <strong>{best}</strong></button>
         <i/><button onClick={()=>setModal('help')}><CircleHelp/>玩法说明</button>
       </nav>
@@ -141,7 +167,7 @@ function App(){
         {Array.from({length:points.length},(_,i)=><button key={i} aria-label={'翻开第'+(i+1)+'格'}
           className={tiles.includes(i)?'open':''} disabled={!!result||!loaded||tiles.includes(i)}
           style={{transitionDelay:result?i*280/points.length+'ms':'0ms'}}
-          onClick={()=>setTiles([...tiles,i])}>{bank.title==='原神'?<Crystal/>:<Star/>}</button>)}
+          onClick={()=>{play('tile');setTiles([...tiles,i])}}>{bank.title==='原神'?<Crystal/>:<Star/>}</button>)}
         {failed&&<button className="retry" onClick={()=>{setFailed(false);setAttempt(attempt+1)}}>加载失败，点击重试</button>}
         {result&&<button className="zoom" aria-label="查看完整立绘" onClick={()=>setModal('image')}><Images/></button>}
       </div>
@@ -172,7 +198,8 @@ function App(){
     <dialog ref={dialog} onCancel={()=>setModal(null)} onClick={e=>{if(e.target===dialog.current)setModal(null)}}>
       <section><button className="close" aria-label="关闭" onClick={()=>setModal(null)}><X/></button>
       {modal==='banks'&&<><h2>选择题库</h2>{banks.map(b=><button className="bank" key={b.title} onClick={()=>{
-        setBank(b);setSlide(0);setModal(null)
+        if(bank!==b){setBank(b);setSlide(Math.floor(Math.random()*b.pictures.length))}
+        setModal(null)
       }}>{b.title} · 角色立绘　{names(b).length} 人 {bank===b&&<Check/>}</button>)}</>}
       {modal==='copy'&&<><h2>手动复制战绩</h2><textarea aria-label="战绩" rows={8} readOnly value={report} onFocus={e=>e.target.select()}/></>}
       {modal==='help'&&<><h2>玩法说明 · {label}</h2><p>每题随机缩放取景，分为 {size} × {size} 格。每局 {count} 题，不限时。任选一格翻开，再从四个名字中猜出角色。每题只能回答一次。</p><p>第一格可得 1000 分，之后每多翻一格，可得分数就会降低。透明格也计入格数。</p><p>答错得 0 分。连胜只作记录，不额外加分。按总分占满分的比例评定称号，各难度分开记录。</p>
@@ -182,6 +209,6 @@ function App(){
       {modal==='image'&&<img className="large" src={q.src} alt={q.name}/>}
       </section>
     </dialog>
-  </>
+  </div>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

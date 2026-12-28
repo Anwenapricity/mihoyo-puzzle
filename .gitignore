@@ -31,3 +31,4 @@ playwright-report/
 /home[0-9]*.jpg
 /play[0-9]*.jpg
 /summary[0-9]*.jpg
+/.sound-source/

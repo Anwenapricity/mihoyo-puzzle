@@ -12,7 +12,63 @@ try {
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     const $=s=>page.locator(s)
+    await page.addInitScript(()=>{
+      window.played=[]
+      window.decoded=0
+      const decode=BaseAudioContext.prototype.decodeAudioData
+      BaseAudioContext.prototype.decodeAudioData=async function(...args){
+        const buffer=await decode.apply(this,args)
+        if(window.slowAudio) await new Promise(resolve=>setTimeout(resolve,650))
+        window.decoded++
+        return buffer
+      }
+      const start=AudioBufferSourceNode.prototype.start
+      AudioBufferSourceNode.prototype.start=function(...args){
+        if(window.slowAudio && !window.played.length){
+          const meter=this.context.createAnalyser()
+          meter.fftSize=8192
+          this.connect(meter)
+          const data=new Float32Array(meter.fftSize)
+          const timer=setInterval(()=>{
+            meter.getFloatTimeDomainData(data)
+            if(data.some(v=>Math.abs(v)>.001)){
+              window.firstSignal=true
+              clearInterval(timer)
+            }
+          },15)
+          this.addEventListener('ended',()=>setTimeout(()=>clearInterval(timer),100))
+        }
+        start.apply(this,args)
+        window.played.push([Math.round(this.buffer.duration*1000),this.playbackRate.value])
+      }
+    })
     await page.goto(server.resolvedUrls.local[0])
+    await page.waitForFunction(()=>window.decoded===9)
+    assert.deepEqual(await page.evaluate(()=>window.played),[])
+    const portrait=()=>$('.art img').getAttribute('src')
+    const initial=await portrait()
+    if(width===1366) await page.addInitScript(()=>{window.slowAudio=true})
+    await page.reload()
+    const refreshed=await portrait()
+    assert.notEqual(refreshed,initial)
+    await $('.pager button').last().click()
+    if(width===1366){
+      await page.waitForFunction(()=>window.firstSignal)
+      assert.equal(await page.evaluate(()=>window.played.length),1)
+    }
+    assert.notEqual(await portrait(),refreshed)
+    await $('.pager button').first().click()
+    assert.equal(await portrait(),refreshed)
+    if(width===360){
+      await $('.sound').click()
+      await page.reload()
+      assert.equal(await $('.sound').getAttribute('aria-pressed'),'false')
+      await $('.levels button').first().click()
+      await $('.levels button').nth(1).click()
+      assert.deepEqual(await page.evaluate(()=>window.played),[])
+      await $('.sound').click()
+      await page.waitForFunction(()=>window.played.length>0)
+    }
     await $('.art img').evaluate(img=>img.decode())
     const shot=async label=>{if(process.env.SHOTS)await page.screenshot({path:label+width+'.jpg',quality:80})}
     assert.match(await $('.levels [aria-pressed=true]').innerText(),/普通/)
@@ -21,11 +77,13 @@ try {
     await shot('home')
     const art=await $('.art img').boundingBox()
     assert(art.x>=0 && art.x+art.width<=width)
+    const beforeHelp=await portrait()
     await $('nav button').last().click()
     await $('.close').click()
+    assert.equal(await portrait(),beforeHelp)
     await $('.intro .gold').click()
     const seen=new Set()
-    for(let i=0;i<6;i++){
+    for(let i=0;i<10;i++){
       const tiles=$('.board button')
       assert.equal(await tiles.count(),size*size)
       assert(await $('.choices button').first().isDisabled())
@@ -44,9 +102,18 @@ try {
         await page.mouse.move(0,0)
         const clip={x:box.x+box.width-12,y:box.y,width:16,height:box.height}
         const override=await page.addStyleTag({content:'.picture{background:black}.picture img{visibility:hidden}'})
-        const dark=await page.screenshot({clip})
+        const edge=async()=>{
+          let previous=await page.screenshot({clip})
+          for(let frame=0;frame<5;frame++){
+            const current=await page.screenshot({clip})
+            if(current.equals(previous))return current
+            previous=current
+          }
+          throw new Error('board edge did not stabilize')
+        }
+        const dark=await edge()
         await override.evaluate(el=>el.textContent='.picture{background:white}.picture img{visibility:hidden}')
-        assert(dark.equals(await page.screenshot({clip})),'picture visible on the right edge')
+        assert(dark.equals(await edge()),'picture visible on the right edge')
         await override.evaluate(el=>el.remove())
       }
       assert.equal(await $('.info strong').textContent(),i===2?'80':i===1?String(second):'1000')
@@ -54,7 +121,9 @@ try {
       const options=$('.choices button')
       const labels=await options.allTextContents()
       assert.equal(new Set(labels.map(n=>n.slice(1))).size,4)
-      await options.nth(labels.findIndex(n=>n.endsWith(name)===(i!==3))).click()
+      const correct=labels.findIndex(n=>n.slice(1)===name)
+      assert.notEqual(correct,-1)
+      await options.nth(i===3?(correct+1)%4:correct).click()
       await $('.right').waitFor()
       const next=await $('.next').boundingBox()
       assert(next.y+next.height<=height)
@@ -69,15 +138,21 @@ try {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       await $('.next').click()
     }
-    const score=String(3080+second)
+    const score=String(7080+second)
     assert.equal(await $('.score strong').textContent(),score)
-    assert.equal(await $('.summary h1').textContent(),'休闲玩家')
+    assert.equal(await $('.summary h1').textContent(),'资深玩家')
     await shot('summary')
+    await page.waitForFunction(()=>window.played.some(([ms])=>ms===1200))
+    const sounds=await page.evaluate(()=>window.played)
+    for(const ms of [100,150,200,300,400,500,600,1200]){
+      assert(sounds.some(([duration])=>ms===duration),'missing cue '+ms)
+    }
+    assert(sounds.filter(([ms])=>ms===200).every(([,rate])=>rate>=.95 && rate<=1.05))
     if(size===6){
       await page.context().grantPermissions(['clipboard-read','clipboard-write'])
       await $('.actions .bank').click()
       const report=await page.evaluate(()=>navigator.clipboard.readText())
-      assert(report.includes(score)&&report.includes('休闲玩家')&&report.includes('普通'))
+      assert(report.includes(score)&&report.includes('资深玩家')&&report.includes('普通'))
     }else{
       await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:null}))
       await $('.actions .bank').click()
@@ -88,6 +163,21 @@ try {
     await page.waitForFunction(()=>document.querySelector('nav strong')?.textContent==='0')
     await $('.levels button').nth(mode).click()
     await page.waitForFunction(expected=>document.querySelector('nav strong')?.textContent===expected,score)
+    if(width===1366){
+      await $('.intro .gold').click()
+      for(let i=0;i<10;i++){
+        await $('.board button').first().click()
+        const answer=await $('.board img').getAttribute('src')
+        const name=decodeURIComponent(answer).split('/').pop().split('.')[0]
+        const options=$('.choices button')
+        const correct=(await options.allTextContents()).findIndex(n=>n.slice(1)===name)
+        assert.notEqual(correct,-1)
+        await options.nth(correct).click()
+        await $('.next').click()
+      }
+      await page.waitForFunction(()=>window.played.some(([ms])=>ms===1800))
+      assert.equal(await $('.score strong').textContent(),'10000')
+    }
     assert.deepEqual(errors,[])
     console.log(width,'passed')
     await page.close()
