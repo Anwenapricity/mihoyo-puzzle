@@ -2,10 +2,16 @@ import {useState, useEffect, useRef, useMemo} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Trophy, CircleHelp, ChevronDown, ArrowRight, ChevronLeft, ChevronRight, Layers, X, Flame, House, RotateCcw, Check, Copy, Infinity as Unlimited, Images} from 'lucide-react'
 import banks from './banks.json'
+import {matchesName} from './aliases'
 import {levels, verdict, drawPictures, makeRound, framing, names} from './game'
 import './style.css'
-import {Volume2, VolumeX} from 'lucide-react'
+import {Disc3, Volume2, VolumeX} from 'lucide-react'
 import {isMuted, play, setMuted, preloadSounds} from './sound'
+
+// The local soundtrack is optional.
+const [track]=Object.values(import.meta.glob<string>('../music/Liyue.mp3',
+  {eager:true,query:'?url',import:'default'}))
+const musicKey='shiying:music'
 
 function warm(src:string) {
   const img=new Image()
@@ -35,6 +41,25 @@ function Star(){
   </svg>
 }
 function App(){
+  const music=useRef<HTMLAudioElement>(null)
+  const [spinning,setSpinning]=useState(false)
+  const [musicOn,setMusicOn]=useState(()=>{
+    try {return localStorage.getItem(musicKey)!=='off'} catch {return true}
+  })
+  function playMusic(){
+    const player=music.current
+    if(!player?.paused) return
+    player.volume=.2
+    void player.play().catch(error=>{
+      if(error.name!=='AbortError' && player.paused) setMusicOn(false)
+    })
+  }
+  function toggleMusic(){
+    if(musicOn) music.current?.pause()
+    else playMusic()
+    setMusicOn(!musicOn)
+    try {localStorage.setItem(musicKey,musicOn?'off':'on')} catch { /* Session only */ }
+  }
   const [silent,setSilent]=useState(isMuted)
   function toggleSound(){
     setMuted(!silent)
@@ -43,9 +68,13 @@ function App(){
   const [bank,setBank]=useState(banks[0])
   const count=Math.min(10,names(bank).length)
   const [level,setLevel]=useState(levels[1])
-  const {size,label,points}=level
-  // Keep earlier 4×4 scores accessible.
-  const key='shiying:'+bank.title+':'+count+(size===4?'':':'+size)
+  const {size,label,points,limit}=level
+  const [hell,setHell]=useState(false)
+  const [draft,setDraft]=useState('')
+  const mode=hell?'地狱模式':'常规模式'
+  const multiplier=hell?1.5:1
+  const maximum=count*1000*multiplier
+  const key='shiying:limited:'+bank.title+':'+count+':'+size+(hell?':hell':'')
   const [records,setRecords]=useState(()=>historyFor(key))
   useEffect(()=>setRecords(historyFor(key)),[key])
   const [award,setAward]=useState({title:'',comment:''})
@@ -67,8 +96,14 @@ function App(){
   },[portrait.src])
   const [round,setRound]=useState<ReturnType<typeof makeRound>>([])
   const [index,setIndex]=useState(0)
-  const [tiles,setTiles]=useState<number[]>([])
-  const [answers,setAnswers]=useState<{choice:string,earned:number,used:number}[]>([])
+  const [{tiles,flips},setView]=useState<{tiles:number[],flips:number}>({tiles:[],flips:0})
+  function reveal(i:number){
+    play('tile')
+    setView(prev=>prev.tiles.includes(i)?prev:{
+      tiles:[...prev.tiles,i].slice(-limit),flips:prev.flips+1
+    })
+  }
+  const [answers,setAnswers]=useState<{choice:string|null,earned:number,used:number}[]>([])
   const [loaded,setLoaded]=useState(false)
   const [failed,setFailed]=useState(false)
   const [attempt,setAttempt]=useState(0)
@@ -79,21 +114,21 @@ function App(){
   const total=answers.reduce((a,b)=>a+b.earned,0)
   const streak=answers.length-1-answers.findLastIndex(a=>a.earned===0)
   const hits=answers.filter(a=>a.earned).length
-  const available=points[Math.max(0,tiles.length-1)]
+  const available=Math.round(points[Math.min(points.length-1,Math.max(0,flips-1))]*multiplier)
   const best=Math.max(0,...records.map(r=>r.score))
   const average=(answers.reduce((n,a)=>n+a.used,0)/count).toFixed(1)
   const accuracy=Math.round(hits/count*100)+'%'
   const report=[
-    '《云玩家检测器》',bank.title+' · '+label+' · '+size+'×'+size,
-    '鉴定结果：'+award.title, '得分：'+total+' / '+count*1000,
-    '正确率：'+accuracy+'　平均翻开：'+average+' 格',award.comment
+    '《云玩家检测器》',bank.title+' · '+mode+' · '+label+' · '+size+'×'+size,
+    '鉴定结果：'+award.title, '得分：'+total+' / '+maximum,
+    '正确率：'+accuracy+'　平均每题翻 '+average+' 次',award.comment
   ].join('\n')
   async function copyReport(){
     try {await navigator.clipboard.writeText(report);setCopied(true)}
     catch {setModal('copy')}
   }
   function resetQuestion(i:number){
-    setIndex(i);setTiles([]);setLoaded(false);setFailed(false)
+    setIndex(i);setView({tiles:[],flips:0});setLoaded(false);setFailed(false);setDraft('')
   }
   function start(){
     play('start')
@@ -101,18 +136,19 @@ function App(){
   }
   function next(){
     if(index===round.length-1){
-      play(total===count*1000?'perfect':'finish')
-      setAward(verdict(total,count))
+      play(total===maximum?'perfect':'finish')
+      setAward(verdict(total,maximum,hell))
       const list=[{score:total,hits,date:new Date().toLocaleDateString()},...records]
       setRecords(list)
       try{localStorage.setItem(key,JSON.stringify(list));setSaved(true)}catch{setSaved(false)}
     } else play('turn')
     resetQuestion(index+1)
   }
-  function choose(choice:string){
-    if(result||!tiles.length)return
-    play(q.name===choice?'correct':'wrong')
-    setAnswers([...answers,{choice,earned:q.name===choice?available:0,used:tiles.length}])
+  function choose(choice:string|null){
+    if(result||!tiles.length||choice==='')return
+    const correct=choice!==null && (hell?matchesName(bank.title,q.name,choice):q.name===choice)
+    play(correct?'correct':'wrong')
+    setAnswers([...answers,{choice,earned:correct?available:0,used:flips}])
   }
   function home(){setRound([]);setModal(null);setAnswers([])}
   useEffect(()=>{
@@ -137,18 +173,32 @@ function App(){
   },[round,index,loaded])
   return <div className="game" onClickCapture={event=>{
     const button=(event.target as Element).closest('button')
-    if(!button || button.disabled || button.matches('.sound,main .gold,.choices button,.board button:not(.zoom,.retry)'))return
+    if(!button || button.disabled || button.matches('.music,.sound')) return
+    if(musicOn) playMusic()
+    if(button.matches('main .gold,.choices button,.write-in button,.board button:not(.zoom,.retry)'))return
     play(button.matches('.levels button,dialog .bank,.pager button')?'select':'tap')
   }}>
     <header>
       <button className="brand" onClick={()=>q?setModal('exit'):home()}><img src="./mark.svg" alt=""/>识图局</button>
       <nav>
+        <button className="best" aria-label={'最高分 '+best} onClick={()=>setModal('history')}>
+          <Trophy/><span>最高分</span> <strong>{best}</strong>
+        </button>
+        <i/><button onClick={()=>setModal('help')}><CircleHelp/>玩法说明</button>
+        <div className="audio-controls">
+        {track && <>
+          <audio ref={music} src={track} loop preload="none" onPlaying={()=>setSpinning(true)}
+            onPause={()=>setSpinning(false)} onWaiting={()=>setSpinning(false)} onError={()=>setSpinning(false)}/>
+          <button className="music" data-spinning={spinning} aria-label="背景音乐" aria-pressed={musicOn}
+            title={musicOn?'关闭背景音乐':'开启背景音乐'} onClick={toggleMusic}>
+            <Disc3/>
+          </button>
+        </>}
         <button className="sound" aria-label="音效" aria-pressed={!silent}
           title={silent?'开启音效':'关闭音效'} onClick={toggleSound}>
           {silent?<VolumeX/>:<Volume2/>}
         </button>
-        <button onClick={()=>setModal('history')}><Trophy/>最高分 <strong>{best}</strong></button>
-        <i/><button onClick={()=>setModal('help')}><CircleHelp/>玩法说明</button>
+        </div>
       </nav>
     </header>
     {!round.length ? <main className="home">
@@ -161,6 +211,11 @@ function App(){
             {l.label}<small>{l.size} × {l.size}</small>
           </button>)}
         </div>
+        <button className="hell" role="switch" aria-checked={hell} aria-label="地狱模式"
+          aria-describedby="hell-note" onClick={()=>setHell(!hell)}>
+          <Flame/><span>地狱模式<small id="hell-note">没有选项，全靠实力。积分 ×1.5</small></span>
+          <span className="track" aria-hidden="true"/>
+        </button>
         <button className="gold" onClick={start}>开始检测 <ArrowRight/></button>
         <div className="meta"><Images/>{count} 题<i/><Unlimited/>不限时</div>
       </section>
@@ -181,10 +236,10 @@ function App(){
           <button aria-label="下一张" onClick={()=>setSlide((slide+1)%gallery.length)}><ChevronRight/></button>
         </div>
       </section>
-    </main> : q ? <main className="play">
+    </main> : q ? <main className="play" data-size={size}>
       <div className="status">
         <button aria-label="退出本局" onClick={()=>setModal('exit')}><House/></button>
-        <span>{label} <strong>{index+1}</strong> / {count} 题</span>
+        <span>{hell&&<Flame className="hell-mark" aria-label="地狱模式"/>}{label} <strong>{index+1}</strong> / {count} 题</span>
         <span><Flame/>{streak} 连胜</span><span>总分 <strong>{total}</strong></span>
       </div>
       <div className={'board'+(result?' full':'')} key={index} style={{gridTemplate:"repeat("+size+",1fr) / repeat("+size+",1fr)"}}>
@@ -195,26 +250,37 @@ function App(){
         {Array.from({length:points.length},(_,i)=><button key={i} aria-label={'翻开第'+(i+1)+'格'}
           className={tiles.includes(i)?'open':''} disabled={!!result||!loaded||tiles.includes(i)}
           style={{transitionDelay:result?i*280/points.length+'ms':'0ms'}}
-          onClick={()=>{play('tile');setTiles([...tiles,i])}}>{bank.title==='原神'?<Crystal/>:<Star/>}</button>)}
+          onClick={()=>reveal(i)}>{bank.title==='原神'?<Crystal/>:<Star/>}</button>)}
         {failed&&<button className="retry" onClick={()=>{setFailed(false);setAttempt(attempt+1)}}>加载失败，点击重试</button>}
         {result&&<button className="zoom" aria-label="查看完整立绘" onClick={()=>setModal('image')}><Images/></button>}
       </div>
       <div className="info" aria-live="polite">
-        {result?<><strong>{result.earned?'答对了！':'答错了，答案是'} {q.name}</strong><b>+{result.earned} 分</b></>:
-          <><span>{!loaded?'正在加载…':tiles.length?'已揭开 '+tiles.length+' / '+points.length+' 格':'选一格，看看是谁？'}</span><span>本题可得 <strong>{available}</strong> 分</span></>}
+        {result?<><strong>{result.earned?'答对了！':result.choice===null?'揭晓答案 ·':'答错了，答案是'} {q.name}</strong><b>+{result.earned} 分</b></>:
+          <><span>{!loaded?'正在加载…':flips?'已翻 '+flips+' 次 · 可见 '+tiles.length+'/'+limit+' 格':'选一格，最多看 '+limit+' 格'}</span><span>本题可得 <strong>{available}</strong> 分</span></>}
       </div>
-      <div className="choices">{q.options.map((name,i)=><button key={name}
+      {hell ? !result && <form className="write-in" onSubmit={e=>{
+        e.preventDefault()
+        choose(draft.trim())
+      }}>
+        <input aria-label="角色名称" placeholder="请输入角色名称…" autoComplete="off" spellCheck={false}
+          enterKeyHint="done" disabled={!tiles.length} value={draft} onChange={e=>setDraft(e.target.value)}
+          onKeyDown={e=>{
+            if(e.key==='Enter' && (e.nativeEvent.isComposing || e.nativeEvent.keyCode===229)) e.preventDefault()
+          }}/>
+        <button className="gold" disabled={!tiles.length||!draft.trim()}>确认答案</button>
+        <button type="button" className="give-up" disabled={!tiles.length} onClick={()=>choose(null)}>我是云玩家</button>
+      </form> : <div className="choices">{q.options.map((name,i)=><button key={name}
         disabled={!tiles.length||!!result} onClick={()=>choose(name)}
         className={result?(name===q.name?'right':name===result.choice?'wrong':'muted'):''}>
         <b>{'ABCD'[i]}</b>{name}{result&&(name===q.name?<Check/>:name===result.choice?<X/>:null)}
-      </button>)}</div>
+      </button>)}</div>}
       {result&&<button className="gold next" onClick={next}>{index+1===count?'查看成绩':'下一题'}<ArrowRight/></button>}
     </main> : <main className="summary">
       <div className="eyebrow"><span/>鉴定完毕<span/></div>
       <h1>{award.title}</h1>
       <p>{award.comment}</p>
-      <div className="score"><strong>{total}</strong> / {count*1000}</div>
-      <p>{bank.title} · {label} · {count} 题<br/>正确率 {accuracy}　·　平均揭开 {average} 格</p>
+      <div className="score"><strong>{total}</strong> / {maximum}</div>
+      <p>{bank.title} · {mode} · {label} · {count} 题<br/>正确率 {accuracy}　·　平均每题翻 {average} 次</p>
       <div className="actions">
         <button className="bank" onClick={copyReport}>{copied?<Check/>:<Copy/>}{copied?'已复制':'复制战绩'}</button>
         <button className="gold" onClick={start}><RotateCcw/>再测一次</button>
@@ -230,10 +296,16 @@ function App(){
         setModal(null)
       }}>{b.title} · 角色立绘　{names(b).length} 人 {bank===b&&<Check/>}</button>)}</>}
       {modal==='copy'&&<><h2>手动复制战绩</h2><textarea aria-label="战绩" rows={8} readOnly value={report} onFocus={e=>e.target.select()}/></>}
-      {modal==='help'&&<><h2>玩法说明 · {label}</h2><p>每题随机缩放取景，分为 {size} × {size} 格。每局 {count} 题，不限时。任选一格翻开，再从四个名字中猜出角色。每题只能回答一次。</p><p>第一格可得 1000 分，之后每多翻一格，可得分数就会降低。透明格也计入格数。</p><p>答错得 0 分。连胜只作记录，不额外加分。按总分占满分的比例评定称号，各难度分开记录。</p>
-        <div className="scale">{points.map((v,i)=><span key={v}>{i+1} 格<strong>{v}</strong></span>)}</div></>}
+      {modal==='help'&&<><h2>玩法说明</h2>
+        <p>每局 {count} 题，不限时。至少翻一格再作答，每题只有一次机会。翻得越少，得分越高，透明格也算。</p>
+        <p><strong>常规模式</strong>　四选一，只翻一格答对得 1000 分。</p>
+        <p><strong>地狱模式</strong>　自己输入角色名，积分 ×1.5。接受收录的别名，不接受错别字。点「我是云玩家」直接揭晓答案。</p>
+        <p><strong>有限视野</strong>　简单 6×6 同时看 9 格，普通 8×8 看 8 格，困难 10×10 看 7 格。达到上限后再翻一格，最早翻开的格子就会自动关上。</p>
+        <p>已关闭的格子可以重翻，每次都计入翻开次数。降到最低分后还能继续翻，作答后揭晓完整立绘。</p>
+        <p>答错或放弃得 0 分，连胜不加分。按得分率评定称号，最高分按模式和难度分别记录。</p>
+      </>}
       {modal==='exit'&&<><h2>退出本局？</h2><p>本局进度与得分将不会保存。</p><button className="gold" onClick={()=>setModal(null)}>继续游戏</button><button onClick={home}>退出本局</button></>}
-      {modal==='history'&&<><h2>{bank.title} · {label} · 历史成绩</h2><p>本机最高分　<strong>{best}</strong></p>{!records.length?'还没有完成的对局':records.map((r,i)=><div className="line" key={i}>{r.date}<span>答对 {r.hits}/{count}</span><strong>{r.score} 分</strong></div>)}</>}
+      {modal==='history'&&<><h2>历史成绩</h2><p>{bank.title} · {mode} · {label}<br/>本机最高分　<strong>{best}</strong></p>{!records.length?'还没有完成的对局':records.map((r,i)=><div className="line" key={i}>{r.date}<span>答对 {r.hits}/{count}</span><strong>{r.score} 分</strong></div>)}</>}
       {modal==='image'&&<img className="large" src={q.src} alt={q.name}/>}
       </section>
     </dialog>

@@ -1,14 +1,14 @@
 import banks from './banks.json'
 
-// Reserve one point per remaining tile so even the last reveal costs points.
+// Reserve a point per flip until the floor, including reopens.
 function curve(size:number, decay:number) {
   return Array.from({length:size*size},(_,i)=>
     Math.max(80+size*size-1-i, Math.round(1000*decay**i)))
 }
 export const levels = [
-  {label:'简单',size:4,min:1,max:1.1,points: [1000,850,720,610,520,440,370,310,260,220,180,150,130,110,90,80]},
-  {label:'普通',size:6,min:1.1,max:1.3,points:curve(6,.88)},
-  {label:'困难',size:8,min:1.2,max:1.5,points:curve(8,.9)}
+  {label:'简单',size:6,limit:9,min:1.1,max:1.3,points:curve(6,.86)},
+  {label:'普通',size:8,limit:8,min:1.3,max:1.6,points:curve(8,.88)},
+  {label:'困难',size:10,limit:7,min:1.5,max:1.9,points:curve(10,.9)}
 ]
 
 const ranks = [
@@ -23,8 +23,16 @@ const ranks = [
   [0,'串子','说吧，谁派你来搅局的？','你是不是在挑战避开所有正确答案？']
 ] as const
 
-export function verdict(score:number,count:number) {
-  const [,title,a,b]=ranks.find(([min])=>score>=min*10*count)!
+export function verdict(score:number,maximum:number,hell:boolean) {
+  const [tier,title,a,b]=ranks.find(([min])=>score*100>=min*maximum)!
+  if(hell){
+    const comment=tier===100?'一格就能默写全名？输入法都没你快。':
+      tier>=85?'四个选项全撤了，也没能难住你。':
+      tier>=55?'认得出衣角，差点输给了生僻字。':
+      tier>=25?'名字就在嘴边，怎么一到键盘上就没了？':
+      '建议先从四选一开始，给运气一个机会。'
+    return {title,comment}
+  }
   return {title,comment:Math.random()<.5?a:b}
 }
 type Bank = typeof banks[number]

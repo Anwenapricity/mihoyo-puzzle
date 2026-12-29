@@ -1,13 +1,21 @@
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 import assert from 'node:assert/strict'
+import {genshinAliases,matchesName} from '../src/aliases.ts'
+
+for(const [name,answer,expected] of [
+  ['纳西妲',' 草神 ',true],['纳西妲','纳西达',false],['雷电将军','影',true],
+  ['雷电将军','雷电浆军',false],['达达利亚','公子',true],['流浪者','阿帽',true],
+  ['流浪者','流浪着',false],['流浪者','sanbing',false]
+]) assert.equal(matchesName('原神',name,answer),expected)
+assert(!matchesName('其他','流浪者','散兵'))
 
 const server=await preview({preview:{host:'127.0.0.1',port:4291}})
 let browser
 try {
   browser=await chromium.launch({channel:process.env.BROWSER||'msedge',headless:true})
-  for(const [width,height,size,second,deviceScaleFactor] of [[1452,968,6,880,1.25],[1366,768,4,850,1],[390,844,6,880,2],[360,740,8,900,1.5]]){
-    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor,reducedMotion:'reduce'})
+  for(const [width,height,size,second,deviceScaleFactor] of [[1452,968,8,880,1.25],[1366,768,6,860,1],[390,844,8,880,2],[360,740,10,900,1.5]]){
+    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor,hasTouch:width<500,reducedMotion:'reduce'})
     page.setDefaultTimeout(4000)
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
@@ -80,13 +88,16 @@ try {
     await $('.art img').evaluate(img=>img.decode())
     const shot=async label=>{if(process.env.SHOTS)await page.screenshot({path:label+width+'.jpg',quality:80})}
     assert.match(await $('.levels [aria-pressed=true]').innerText(),/普通/)
-    const mode=(size-4)/2
+    const mode=(size-6)/2
+    const limit=[9,8,7][mode]
     await $('.levels button').nth(mode).click()
     await shot('home')
     const art=await $('.art img').boundingBox()
     assert(art.x>=0 && art.x+art.width<=width)
     const beforeHelp=await portrait()
-    await $('nav button').last().click()
+    await page.getByRole('button',{name:'玩法说明'}).click()
+    assert.equal(await $('dialog h2').innerText(),'玩法说明')
+    assert.equal(await $('dialog .scale').count(),0)
     await $('.close').click()
     assert.equal(await portrait(),beforeHelp)
     const prepared=await page.evaluate(()=>window.preloaded.splice(0)[0].src)
@@ -109,7 +120,29 @@ try {
       const pos=await $('.board img').getAttribute('style')
       assert.equal(await $('.board img').isVisible(),false)
       assert.equal(await $('.board .crystal').count(),size*size)
-      for(let j=0;j<(i===2?size*size:i===1?2:1);j++)await tiles.nth(j).click()
+      const flip=async j=>width<500?tiles.nth(j).tap():tiles.nth(j).click()
+      for(let j=0;j<(i===2?size*size:i===1?2:1);j++){
+        await flip(j)
+        if(j===limit-1){
+          assert.equal(await $('.board .open').count(),limit)
+          assert(await $('.board .open').evaluateAll(cells=>cells.every(el=>getComputedStyle(el).opacity==='0')))
+        }
+        if(j===limit){
+          const before=Number(await $('.info strong').textContent())
+          assert(await tiles.first().isEnabled())
+          await flip(0)
+          assert(await tiles.nth(1).isEnabled())
+          assert(await tiles.nth(2).isDisabled())
+          assert.equal(await $('.board .open').count(),limit)
+          assert(Number(await $('.info strong').textContent())<before)
+          assert((await $('.info').innerText()).includes('已翻 '+(limit+2)+' 次'))
+        }
+      }
+      if(i===2){
+        await flip(1)
+        assert.equal(await $('.board .open').count(),limit)
+        assert((await $('.info').innerText()).includes('已翻 '+(size*size+2)+' 次'))
+      }
       assert.equal(await $('.board img').getAttribute('style'),pos)
       assert(await $('.board img').isVisible())
       if(i===0){
@@ -166,7 +199,7 @@ try {
       assert(sounds.some(([duration])=>ms===duration),'missing cue '+ms)
     }
     assert(sounds.filter(([ms])=>ms===200).every(([,rate])=>rate>=.95 && rate<=1.05))
-    if(size===6){
+    if(size===8){
       await page.context().grantPermissions(['clipboard-read','clipboard-write'])
       await $('.actions .bank').click()
       const report=await page.evaluate(()=>navigator.clipboard.readText())
@@ -195,6 +228,56 @@ try {
       }
       await page.waitForFunction(()=>window.played.some(([ms])=>ms===1800))
       assert.equal(await $('.score strong').textContent(),'10000')
+    }
+    if(width===390||width===360){
+      await $('.hell').click()
+      await page.waitForFunction(()=>document.querySelector('nav strong').textContent==='0')
+      await $('.intro .gold').click()
+      const perfect=width===390
+      for(let i=0;i<10;i++){
+        const input=$('.write-in input')
+        assert.equal(await $('.choices').count(),0)
+        assert(await input.isDisabled())
+        assert(await $('.give-up').isDisabled())
+        assert.equal(await input.inputValue(),'')
+        await $('.board button').first().click()
+        const name=decodeURIComponent(await $('.board img').getAttribute('src')).split('/').pop().split('.')[0]
+        assert.equal(await $('.info strong').textContent(),'1500')
+        if(!perfect && i===0){
+          await $('.give-up').click()
+          assert((await $('.info').innerText()).includes('揭晓答案'))
+        }else{
+          await input.fill('　 ')
+          assert(await $('.write-in .gold').isDisabled())
+          if(!perfect && i===2){
+            await $('.board button').nth(1).click()
+            assert.equal(await $('.info strong').textContent(),'1350')
+          }
+          const answer=!perfect&&i===1?name+'错':genshinAliases[name]?.[0]??name
+          await input.fill(' '+answer+' ')
+          if(i===3){
+            await input.dispatchEvent('keydown',{key:'Enter',isComposing:true})
+            assert(await input.isVisible())
+          }
+          if(i%2) await input.press('Enter')
+          else await $('.write-in .gold').click()
+        }
+        assert((await $('.info').innerText()).includes(name))
+        assert.equal(await $('.write-in').count(),0)
+        await $('.next').click()
+      }
+      const hellScore=perfect?'15000':'11850'
+      assert.equal(await $('.score strong').textContent(),hellScore)
+      assert((await $('.summary').innerText()).includes('地狱模式'))
+      if(perfect){
+        assert.equal(await $('.summary h1').textContent(),'米哈游在逃员工')
+        await $('.actions .bank').click()
+        await page.waitForFunction(async()=> (await navigator.clipboard.readText()).includes('15000 / 15000'))
+      }
+      await $('.summary>button').click()
+      await page.waitForFunction(s=>document.querySelector('nav strong').textContent===s,hellScore)
+      await $('.hell').click()
+      await page.waitForFunction(s=>document.querySelector('nav strong').textContent===s,score)
     }
     assert.deepEqual(errors,[])
     console.log(width,'passed')

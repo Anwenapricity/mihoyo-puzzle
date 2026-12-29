@@ -8,6 +8,7 @@ node_modules/
 # Local source artwork. Keep public/art/ and src/banks.json tracked.
 /test_images/
 /banks/
+/music/
 
 # Local machine settings and secrets
 /AGENTS.md
