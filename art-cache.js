@@ -1,5 +1,5 @@
 const prefix='mihoyo-puzzle-art:'
-const current=prefix+'7f8b278a16034017fa6e16fc7f17a58f65fc50437bb41c5ef56f572bff74c3f8'
+const current=prefix+'d197f8afac941c1ffabdca773a8d53bb7a99934c5cdaa1da9025bb64866ea061'
 const art=new URL('art/',self.registration.scope).href
 
 self.addEventListener('activate',event=>{
