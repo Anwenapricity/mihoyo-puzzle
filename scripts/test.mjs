@@ -91,6 +91,12 @@ try {
     const mode=(size-6)/2
     const limit=[9,8,7][mode]
     await $('.levels button').nth(mode).click()
+    const startButton=$('.intro .gold')
+    const centerOffset=await startButton.evaluate(el=>{
+      const button=el.getBoundingClientRect(),label=el.querySelector('span').getBoundingClientRect()
+      return Math.abs(label.left+label.width/2-button.left-button.width/2)
+    })
+    assert(centerOffset<1)
     await shot('home')
     const art=await $('.art img').boundingBox()
     assert(art.x>=0 && art.x+art.width<=width)
@@ -114,6 +120,7 @@ try {
       assert.equal(await tiles.count(),size*size)
       assert(await $('.choices button').first().isDisabled())
       const box=await $('.board').boundingBox()
+      if(width<500) assert(Math.abs(box.width-width*.91)<1)
       assert(Math.abs(box.width/box.height-1.6)<0.001)
       const name=decodeURIComponent(await $('.board img').getAttribute('src')).split('/').pop().split('.')[0]
       assert(!seen.has(name));seen.add(name)
@@ -231,6 +238,7 @@ try {
     }
     if(width===390||width===360){
       await $('.hell').click()
+      assert.equal(await $('.levels [aria-pressed=true]').evaluate(el=>getComputedStyle(el).borderColor),'rgb(255, 172, 113)')
       await page.waitForFunction(()=>document.querySelector('nav strong').textContent==='0')
       await $('.intro .gold').click()
       const perfect=width===390
@@ -278,6 +286,24 @@ try {
       await page.waitForFunction(s=>document.querySelector('nav strong').textContent===s,hellScore)
       await $('.hell').click()
       await page.waitForFunction(s=>document.querySelector('nav strong').textContent===s,score)
+      if(width===360){
+        await page.emulateMedia({reducedMotion:'no-preference'})
+        await $('.intro .gold').click()
+        const cells=$('.board button')
+        for(let j=0;j<limit;j++)await cells.nth(j).tap()
+        await $('.board').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)))
+        await cells.nth(limit).tap()
+        const motions=await $('.board').evaluate(el=>el.getAnimations({subtree:true}).map(a=>a.animationName))
+        assert(motions.includes('fold-card')&&motions.includes('flip-card'))
+        // Reopen the outgoing tile before its reverse animation finishes.
+        await cells.first().tap()
+        await page.waitForFunction(()=>!document.querySelector('.closing'))
+        assert(await cells.first().isDisabled())
+        assert(await cells.nth(1).isEnabled())
+        assert.equal(await $('.board .open').count(),limit)
+        assert.equal(await $('.tile-back').count(),limit)
+        assert((await $('.info').innerText()).includes('已翻 '+(limit+2)+' 次'))
+      }
     }
     assert.deepEqual(errors,[])
     console.log(width,'passed')

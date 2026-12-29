@@ -96,18 +96,26 @@ function App(){
   },[portrait.src])
   const [round,setRound]=useState<ReturnType<typeof makeRound>>([])
   const [index,setIndex]=useState(0)
-  const [{tiles,flips},setView]=useState<{tiles:number[],flips:number}>({tiles:[],flips:0})
+  const [{tiles,flips,closing},setView]=useState<{tiles:number[],flips:number,closing:number[]}>({tiles:[],flips:0,closing:[]})
   function reveal(i:number){
     play('tile')
-    setView(prev=>prev.tiles.includes(i)?prev:{
-      tiles:[...prev.tiles,i].slice(-limit),flips:prev.flips+1
+    const animate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setView(prev=>{
+      if(prev.tiles.includes(i))return prev
+      const closing=prev.closing.filter(id=>id!==i)
+      if(animate && prev.tiles.length===limit) closing.push(prev.tiles[0])
+      return {tiles:[...prev.tiles,i].slice(-limit),flips:prev.flips+1,closing}
     })
+  }
+  function finishClose(i:number){
+    setView(prev=>({...prev,closing:prev.closing.filter(id=>id!==i)}))
   }
   const [answers,setAnswers]=useState<{choice:string|null,earned:number,used:number}[]>([])
   const [loaded,setLoaded]=useState(false)
   const [failed,setFailed]=useState(false)
   const [attempt,setAttempt]=useState(0)
   const q=round[index], result=answers[index]
+  const frame=q && framing(q,!!result)
   const playing=!!q
   const upcoming=useMemo(()=>playing ? [] : drawPictures(bank),[bank,playing])
   const [shown,setShown]=useState('')
@@ -128,7 +136,7 @@ function App(){
     catch {setModal('copy')}
   }
   function resetQuestion(i:number){
-    setIndex(i);setView({tiles:[],flips:0});setLoaded(false);setFailed(false);setDraft('')
+    setIndex(i);setView({tiles:[],flips:0,closing:[]});setLoaded(false);setFailed(false);setDraft('')
   }
   function start(){
     play('start')
@@ -179,7 +187,7 @@ function App(){
     play(button.matches('.levels button,dialog .bank,.pager button')?'select':'tap')
   }}>
     <header>
-      <button className="brand" onClick={()=>q?setModal('exit'):home()}><img src="./mark.svg" alt=""/>识图局</button>
+      <button className="brand" onClick={()=>q?setModal('exit'):home()}><img src="./mark.svg" alt=""/>识图</button>
       <nav>
         <button className="best" aria-label={'最高分 '+best} onClick={()=>setModal('history')}>
           <Trophy/><span>最高分</span> <strong>{best}</strong>
@@ -202,7 +210,7 @@ function App(){
       </nav>
     </header>
     {!round.length ? <main className="home">
-      <section className="intro">
+      <section className="intro" data-hell={hell}>
         <h1>云玩家检测器</h1>
         <p>原来，你也玩······</p>
         <button className="bank" onClick={()=>setModal('banks')}><Layers/> {bank.title} · 角色立绘 <ChevronDown/></button>
@@ -216,7 +224,7 @@ function App(){
           <Flame/><span>地狱模式<small id="hell-note">没有选项，全靠实力。积分 ×1.5</small></span>
           <span className="track" aria-hidden="true"/>
         </button>
-        <button className="gold" onClick={start}>开始检测 <ArrowRight/></button>
+        <button className="gold" onClick={start}><span>开始检测</span></button>
         <div className="meta"><Images/>{count} 题<i/><Unlimited/>不限时</div>
       </section>
       <section className="gallery" aria-label="立绘预览">
@@ -236,21 +244,37 @@ function App(){
           <button aria-label="下一张" onClick={()=>setSlide((slide+1)%gallery.length)}><ChevronRight/></button>
         </div>
       </section>
-    </main> : q ? <main className="play" data-size={size}>
+    </main> : q ? <main className="play">
       <div className="status">
         <button aria-label="退出本局" onClick={()=>setModal('exit')}><House/></button>
         <span>{hell&&<Flame className="hell-mark" aria-label="地狱模式"/>}{label} <strong>{index+1}</strong> / {count} 题</span>
         <span><Flame/>{streak} 连胜</span><span>总分 <strong>{total}</strong></span>
       </div>
+      <svg className="tile-mask" aria-hidden="true">
+        <defs>
+          <clipPath id="revealed" clipPathUnits="objectBoundingBox">
+            {tiles.map(i=><rect key={i} x={(i%size)/size} y={Math.floor(i/size)/size} width={1/size} height={1/size}/>)}
+          </clipPath>
+        </defs>
+      </svg>
       <div className={'board'+(result?' full':'')} key={index} style={{gridTemplate:"repeat("+size+",1fr) / repeat("+size+",1fr)"}}>
         <div className="picture">
-          <img key={attempt} src={q.src} fetchPriority="high" draggable={false} alt={result?q.name:''} style={framing(q,!!result)}
+          <img key={attempt} src={q.src} fetchPriority="high" draggable={false} alt={result?q.name:''} style={frame}
             onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>
         </div>
         {Array.from({length:points.length},(_,i)=><button key={i} aria-label={'翻开第'+(i+1)+'格'}
-          className={tiles.includes(i)?'open':''} disabled={!!result||!loaded||tiles.includes(i)}
+          className={tiles.includes(i)?'open':!result&&closing.includes(i)?'closing':''} disabled={!!result||!loaded||tiles.includes(i)}
           style={{transitionDelay:result?i*280/points.length+'ms':'0ms'}}
-          onClick={()=>reveal(i)}>{bank.title==='原神'?<Crystal/>:<Star/>}</button>)}
+          onClick={()=>reveal(i)}>
+          <span className="tile-face" onAnimationEnd={e=>{if(e.animationName==='fold-card')finishClose(i)}}>
+            {bank.title==='原神'?<Crystal/>:<Star/>}
+          </span>
+          {(tiles.includes(i)||closing.includes(i))&&!result&&<span className="tile-back" aria-hidden="true">
+            <span style={{left:-(i%size)*100/size+'cqw',top:-Math.floor(i/size)*62.5/size+'cqw'}}>
+              <span style={{...frame,backgroundImage:'url('+JSON.stringify(q.src)+')'}}/>
+            </span>
+          </span>}
+        </button>)}
         {failed&&<button className="retry" onClick={()=>{setFailed(false);setAttempt(attempt+1)}}>加载失败，点击重试</button>}
         {result&&<button className="zoom" aria-label="查看完整立绘" onClick={()=>setModal('image')}><Images/></button>}
       </div>
