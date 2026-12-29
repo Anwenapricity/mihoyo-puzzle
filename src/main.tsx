@@ -315,10 +315,10 @@ function App(){
     </main>}
     <dialog ref={dialog} onCancel={()=>setModal(null)} onClick={e=>{if(e.target===dialog.current)setModal(null)}}>
       <section><button className="close" aria-label="关闭" onClick={()=>setModal(null)}><X/></button>
-      {modal==='banks'&&<><h2>选择题库</h2>{banks.map(b=><button className="bank" key={b.title} onClick={()=>{
+      {modal==='banks'&&<><h2>选择题库</h2>{banks.map(b=><button className="bank" aria-pressed={bank===b} key={b.title} onClick={()=>{
         if(bank!==b){setBank(b);setSlide(Math.floor(Math.random()*b.pictures.length))}
         setModal(null)
-      }}>{b.title} · 角色立绘　{names(b).length} 人 {bank===b&&<Check/>}</button>)}</>}
+      }}><span>{b.title} · 角色立绘　{names(b).length} 人</span>{bank===b&&<Check/>}</button>)}</>}
       {modal==='copy'&&<><h2>手动复制战绩</h2><textarea aria-label="战绩" rows={8} readOnly value={report} onFocus={e=>e.target.select()}/></>}
       {modal==='help'&&<><h2>玩法说明</h2>
         <p>每局 {count} 题，不限时。至少翻一格再作答，每题只有一次机会。翻得越少，得分越高，透明格也算。</p>

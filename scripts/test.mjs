@@ -1,6 +1,7 @@
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
 import {genshinAliases,matchesName} from '../src/aliases.ts'
 
 for(const [name,answer,expected] of [
@@ -9,7 +10,13 @@ for(const [name,answer,expected] of [
   ['流浪者','流浪着',false],['流浪者','sanbing',false]
 ]) assert.equal(matchesName('原神',name,answer),expected)
 assert(!matchesName('其他','流浪者','散兵'))
+assert(matchesName('星穹铁道','丹恒·腾荒','丹恒•腾荒'))
+assert(matchesName('星穹铁道','开拓者·毁灭','毁灭主'))
+assert(!matchesName('星穹铁道','开拓者·毁灭','开拓者·毁灭_2'))
+assert(!matchesName('星穹铁道','丹恒·腾荒','丹恒·饮月'))
 
+const shotsDir='reports/screenshots'
+if(process.env.SHOTS)await mkdir(shotsDir,{recursive:true})
 const server=await preview({preview:{host:'127.0.0.1',port:4291}})
 let browser
 try {
@@ -86,7 +93,7 @@ try {
       await page.waitForFunction(()=>window.played.length>0)
     }
     await $('.art img').evaluate(img=>img.decode())
-    const shot=async label=>{if(process.env.SHOTS)await page.screenshot({path:label+width+'.jpg',quality:80})}
+    const shot=async label=>{if(process.env.SHOTS)await page.screenshot({path:shotsDir+'/'+label+width+'.jpg',quality:80})}
     assert.match(await $('.levels [aria-pressed=true]').innerText(),/普通/)
     const mode=(size-6)/2
     const limit=[9,8,7][mode]
@@ -303,6 +310,39 @@ try {
         assert.equal(await $('.board .open').count(),limit)
         assert.equal(await $('.tile-back').count(),limit)
         assert((await $('.info').innerText()).includes('已翻 '+(limit+2)+' 次'))
+      }
+    }
+    if(width===390){
+      await $('.intro .bank').tap()
+      await $('dialog .bank').filter({hasText:'星穹铁道'}).tap()
+      await $('.art img').evaluate(img=>img.decode())
+      assert((await portrait()).includes('星穹铁道'))
+      await page.waitForFunction(()=>document.querySelector('nav strong').textContent==='0')
+      for(const typed of [false,true]){
+        if(typed)await $('.hell').tap()
+        await $('.intro .gold').tap()
+        const names=new Set()
+        for(let i=0;i<10;i++){
+          await $('.board button').first().tap()
+          const src=decodeURIComponent(await $('.board img').getAttribute('src'))
+          assert(src.includes('/星穹铁道/'))
+          const name=src.split('/').pop().replace(/(?:_\d+)?\.webp$/,'')
+          assert(!names.has(name))
+          names.add(name)
+          if(typed){
+            await $('.write-in input').fill(name.replace('·',''))
+            await $('.write-in .gold').tap()
+          }else{
+            const options=await $('.choices button').allTextContents()
+            assert(!options.some(option=>/_\d+$/.test(option)))
+            const correct=options.findIndex(option=>option.slice(1)===name)
+            assert(correct>=0)
+            await $('.choices button').nth(correct).tap()
+          }
+          await $('.next').tap()
+        }
+        assert.equal(await $('.score strong').textContent(),typed?'15000':'10000')
+        await $('.summary>button').tap()
       }
     }
     assert.deepEqual(errors,[])

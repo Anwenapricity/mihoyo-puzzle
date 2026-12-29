@@ -45,8 +45,19 @@ export const genshinAliases:Record<string,string[]>={
   伊涅芙:['小伊'],菈乌玛:['鹿女'],尼可:['尼可·莱恩']
 }
 
+const starRailAliases:Record<string,string[]>={
+  '开拓者·存护':['存护主','火主','存护开拓者'],
+  '托帕&账账':['托帕','托帕和账账','托帕＆账账'],
+  '开拓者·毁灭':['开拓者','毁灭主','物主','毁灭开拓者'],
+  '丹恒·腾荒':['腾荒']
+}
+
 export function matchesName(bank:string,name:string,input:string){
   const answer=input.trim()
+  if(bank==='星穹铁道'){
+    if(answer===name || (name.includes('·') && [name.replaceAll('·','•'),name.replaceAll('·','')].includes(answer)))return true
+    return Object.hasOwn(starRailAliases,name) && starRailAliases[name].includes(answer)
+  }
   return answer===name || (bank==='原神' && Object.hasOwn(genshinAliases,name)
     && genshinAliases[name].includes(answer))
 }

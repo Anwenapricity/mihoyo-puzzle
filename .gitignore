@@ -22,6 +22,7 @@ node_modules/
 Thumbs.db
 
 # Logs, Python cache and browser test output
+/reports/
 *.log
 __pycache__/
 *.py[cod]
