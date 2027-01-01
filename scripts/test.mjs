@@ -4,6 +4,10 @@ import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 import {genshinAliases,matchesName} from '../src/aliases.ts'
 
+function artworkName(src){
+  return decodeURIComponent(src).split('/').pop().replace(/\.webp$/,'').split('__')[0].replace(/_\d+$/,'')
+}
+
 for(const [name,answer,expected] of [
   ['纳西妲',' 草神 ',true],['纳西妲','纳西达',false],['雷电将军','影',true],
   ['雷电将军','雷电浆军',false],['达达利亚','公子',true],['流浪者','阿帽',true],
@@ -129,7 +133,7 @@ try {
       const box=await $('.board').boundingBox()
       if(width<500) assert(Math.abs(box.width-width*.91)<1)
       assert(Math.abs(box.width/box.height-1.6)<0.001)
-      const name=decodeURIComponent(await $('.board img').getAttribute('src')).split('/').pop().split('.')[0]
+      const name=artworkName(await $('.board img').getAttribute('src'))
       assert(!seen.has(name));seen.add(name)
       const pos=await $('.board img').getAttribute('style')
       assert.equal(await $('.board img').isVisible(),false)
@@ -233,7 +237,7 @@ try {
       for(let i=0;i<10;i++){
         await $('.board button').first().click()
         const answer=await $('.board img').getAttribute('src')
-        const name=decodeURIComponent(answer).split('/').pop().split('.')[0]
+        const name=artworkName(answer)
         const options=$('.choices button')
         const correct=(await options.allTextContents()).findIndex(n=>n.slice(1)===name)
         assert.notEqual(correct,-1)
@@ -256,7 +260,7 @@ try {
         assert(await $('.give-up').isDisabled())
         assert.equal(await input.inputValue(),'')
         await $('.board button').first().click()
-        const name=decodeURIComponent(await $('.board img').getAttribute('src')).split('/').pop().split('.')[0]
+        const name=artworkName(await $('.board img').getAttribute('src'))
         assert.equal(await $('.info strong').textContent(),'1500')
         if(!perfect && i===0){
           await $('.give-up').click()
@@ -324,9 +328,9 @@ try {
         const names=new Set()
         for(let i=0;i<10;i++){
           await $('.board button').first().tap()
-          const src=decodeURIComponent(await $('.board img').getAttribute('src'))
-          assert(src.includes('/星穹铁道/'))
-          const name=src.split('/').pop().replace(/(?:_\d+)?\.webp$/,'')
+          const src=await $('.board img').getAttribute('src')
+          assert(decodeURIComponent(src).includes('/星穹铁道/'))
+          const name=artworkName(src)
           assert(!names.has(name))
           names.add(name)
           if(typed){

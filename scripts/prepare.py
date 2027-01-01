@@ -5,17 +5,20 @@ import re
 from pathlib import Path
 from PIL import Image, ImageOps
 
-def trim_vertical(image):
-    """Keep every nonzero alpha pixel and up to 2% of the original height per side."""
+def trim_transparent(image):
+    """Keep all nonzero alpha pixels and up to 2% of each original axis per side."""
     bounds = image.getchannel('A').getbbox()
     if bounds is None:
         raise ValueError('立绘完全透明')
-    padding = round(image.height * 0.02)
-    top = max(0, bounds[1] - padding)
-    bottom = min(image.height, bounds[3] + padding)
-    if top == 0 and bottom == image.height:
+    pad_x = round(image.width * 0.02)
+    pad_y = round(image.height * 0.02)
+    left = max(0, bounds[0] - pad_x)
+    top = max(0, bounds[1] - pad_y)
+    right = min(image.width, bounds[2] + pad_x)
+    bottom = min(image.height, bounds[3] + pad_y)
+    if (left, top, right, bottom) == (0, 0, image.width, image.height):
         return image
-    return image.crop((0, top, image.width, bottom))
+    return image.crop((left, top, right, bottom))
 
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -25,7 +28,9 @@ root = Path(__file__).resolve().parents[1]
 index = root / 'src' / 'banks.json'
 output = root / 'public' / 'art'
 output.mkdir(parents=True, exist_ok=True)
-sources = sorted(((d.name, d) for d in (root / 'banks').glob('*') if d.is_dir()),
+archives = {'原神_旧版', '原神_新版'}
+sources = sorted(((d.name, d) for d in (root / 'banks').glob('*')
+                  if d.is_dir() and d.name not in archives),
                  key=lambda item: (item[0] != '原神', item[0]))
 if not sources:
     raise SystemExit('No source banks found. Existing index unchanged.')
@@ -43,7 +48,7 @@ for title, folder in sources:
         if not file.is_file() or file.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp'):
             continue
         name = file.stem.split('__')[0]
-        if title == '星穹铁道':
+        if title in ('原神', '星穹铁道'):
             name = re.sub(r'_[0-9]+$', '', name)
         dest = output / title / (file.stem + '.webp')
         dest.parent.mkdir(exist_ok=True)
@@ -57,7 +62,7 @@ for title, folder in sources:
             with Image.open(file) as original:
                 image = ImageOps.exif_transpose(original).convert('RGBA')
                 if title in ('原神', '星穹铁道'):
-                    image = trim_vertical(image)
+                    image = trim_transparent(image)
                 image.thumbnail((1920, 1920), Image.Resampling.LANCZOS)
                 image.save(dest, quality=90)
                 width, height = image.size

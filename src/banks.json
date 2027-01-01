@@ -6,36 +6,42 @@
         "name": "七七",
         "src": "./art/原神/七七.webp",
         "width": 1920,
-        "height": 1749
+        "height": 1771
       },
       {
         "name": "丝柯克",
         "src": "./art/原神/丝柯克.webp",
         "width": 1920,
-        "height": 1252
+        "height": 1137
       },
       {
         "name": "丽莎",
-        "src": "./art/原神/丽莎.webp",
-        "width": 1920,
-        "height": 1895
+        "src": "./art/原神/丽莎_1.webp",
+        "width": 1852,
+        "height": 1920
+      },
+      {
+        "name": "丽莎",
+        "src": "./art/原神/丽莎_2.webp",
+        "width": 1817,
+        "height": 1920
       },
       {
         "name": "久岐忍",
         "src": "./art/原神/久岐忍.webp",
         "width": 1920,
-        "height": 1787
+        "height": 1714
       },
       {
         "name": "九条裟罗",
         "src": "./art/原神/九条裟罗.webp",
         "width": 1920,
-        "height": 1558
+        "height": 1619
       },
       {
         "name": "云堇",
         "src": "./art/原神/云堇.webp",
-        "width": 1920,
+        "width": 1651,
         "height": 1920
       },
       {
@@ -48,61 +54,79 @@
         "name": "伊安珊",
         "src": "./art/原神/伊安珊.webp",
         "width": 1920,
-        "height": 1523
+        "height": 1582
       },
       {
         "name": "伊法",
         "src": "./art/原神/伊法.webp",
         "width": 1920,
-        "height": 1725
+        "height": 1624
       },
       {
         "name": "伊涅芙",
         "src": "./art/原神/伊涅芙.webp",
         "width": 1920,
-        "height": 1716
+        "height": 1639
       },
       {
         "name": "优菈",
         "src": "./art/原神/优菈.webp",
         "width": 1920,
-        "height": 1727
+        "height": 1841
       },
       {
         "name": "克洛琳德",
         "src": "./art/原神/克洛琳德.webp",
         "width": 1920,
-        "height": 1380
+        "height": 1571
       },
       {
         "name": "八重神子",
         "src": "./art/原神/八重神子.webp",
         "width": 1920,
-        "height": 1734
+        "height": 1748
       },
       {
         "name": "兹白",
         "src": "./art/原神/兹白.webp",
         "width": 1920,
-        "height": 1155
+        "height": 981
       },
       {
         "name": "凝光",
-        "src": "./art/原神/凝光.webp",
+        "src": "./art/原神/凝光_1.webp",
         "width": 1920,
-        "height": 1413
+        "height": 1342
+      },
+      {
+        "name": "凝光",
+        "src": "./art/原神/凝光_2.webp",
+        "width": 1472,
+        "height": 1920
       },
       {
         "name": "凯亚",
-        "src": "./art/原神/凯亚.webp",
+        "src": "./art/原神/凯亚_1.webp",
         "width": 1920,
-        "height": 1728
+        "height": 1521
+      },
+      {
+        "name": "凯亚",
+        "src": "./art/原神/凯亚_2.webp",
+        "width": 1920,
+        "height": 1882
       },
       {
         "name": "刻晴",
-        "src": "./art/原神/刻晴.webp",
+        "src": "./art/原神/刻晴_1.webp",
         "width": 1920,
-        "height": 1603
+        "height": 1742
+      },
+      {
+        "name": "刻晴",
+        "src": "./art/原神/刻晴_2.webp",
+        "width": 1754,
+        "height": 1920
       },
       {
         "name": "北斗",
@@ -114,115 +138,139 @@
         "name": "千织",
         "src": "./art/原神/千织.webp",
         "width": 1920,
-        "height": 1558
+        "height": 1766
       },
       {
         "name": "卡维",
         "src": "./art/原神/卡维.webp",
-        "width": 1920,
-        "height": 1856
+        "width": 1895,
+        "height": 1920
       },
       {
         "name": "卡齐娜",
         "src": "./art/原神/卡齐娜.webp",
         "width": 1920,
-        "height": 1625
+        "height": 1679
       },
       {
         "name": "可莉",
-        "src": "./art/原神/可莉.webp",
-        "width": 1920,
+        "src": "./art/原神/可莉_1.webp",
+        "width": 1649,
         "height": 1920
+      },
+      {
+        "name": "可莉",
+        "src": "./art/原神/可莉_2.webp",
+        "width": 1920,
+        "height": 1863
       },
       {
         "name": "叶洛亚",
         "src": "./art/原神/叶洛亚.webp",
         "width": 1920,
-        "height": 1868
+        "height": 1610
       },
       {
         "name": "哥伦比娅",
         "src": "./art/原神/哥伦比娅.webp",
         "width": 1920,
-        "height": 1037
+        "height": 960
       },
       {
         "name": "嘉明",
         "src": "./art/原神/嘉明.webp",
-        "width": 1920,
+        "width": 1743,
         "height": 1920
       },
       {
         "name": "坎蒂丝",
         "src": "./art/原神/坎蒂丝.webp",
-        "width": 1920,
-        "height": 1868
+        "width": 1916,
+        "height": 1920
       },
       {
         "name": "埃洛伊",
         "src": "./art/原神/埃洛伊.webp",
-        "width": 1920,
-        "height": 1855
+        "width": 1916,
+        "height": 1920
       },
       {
         "name": "基尼奇",
         "src": "./art/原神/基尼奇.webp",
         "width": 1920,
-        "height": 1695
+        "height": 1920
       },
       {
         "name": "塔利雅",
         "src": "./art/原神/塔利雅.webp",
         "width": 1920,
-        "height": 1830
+        "height": 1764
       },
       {
         "name": "夏沃蕾",
         "src": "./art/原神/夏沃蕾.webp",
-        "width": 1920,
+        "width": 1854,
         "height": 1920
       },
       {
         "name": "夏洛蒂",
-        "src": "./art/原神/夏洛蒂.webp",
-        "width": 1920,
+        "src": "./art/原神/夏洛蒂_1.webp",
+        "width": 1912,
+        "height": 1920
+      },
+      {
+        "name": "夏洛蒂",
+        "src": "./art/原神/夏洛蒂_2.webp",
+        "width": 1866,
         "height": 1920
       },
       {
         "name": "多莉",
         "src": "./art/原神/多莉.webp",
-        "width": 1920,
+        "width": 1679,
         "height": 1920
       },
       {
         "name": "夜兰",
-        "src": "./art/原神/夜兰.webp",
+        "src": "./art/原神/夜兰_1.webp",
         "width": 1920,
-        "height": 1899
+        "height": 1917
+      },
+      {
+        "name": "夜兰",
+        "src": "./art/原神/夜兰_2.webp",
+        "width": 1920,
+        "height": 1757
       },
       {
         "name": "奈芙尔",
         "src": "./art/原神/奈芙尔.webp",
         "width": 1920,
-        "height": 1655
+        "height": 1471
       },
       {
         "name": "奥黛塔",
         "src": "./art/原神/奥黛塔.webp",
         "width": 1920,
-        "height": 1680
+        "height": 1531
       },
       {
         "name": "妮露",
-        "src": "./art/原神/妮露.webp",
+        "src": "./art/原神/妮露_1.webp",
+        "width": 1906,
+        "height": 1920
+      },
+      {
+        "name": "妮露",
+        "src": "./art/原神/妮露_2.webp",
         "width": 1920,
-        "height": 1601
+        "height": 1723
       },
       {
         "name": "娜维娅",
         "src": "./art/原神/娜维娅.webp",
         "width": 1920,
-        "height": 1772
+        "height": 1723
       },
       {
         "name": "安娜丝塔夏",
@@ -232,33 +280,39 @@
       },
       {
         "name": "安柏",
-        "src": "./art/原神/安柏.webp",
+        "src": "./art/原神/安柏_1.webp",
         "width": 1920,
-        "height": 1672
+        "height": 1612
+      },
+      {
+        "name": "安柏",
+        "src": "./art/原神/安柏_2.webp",
+        "width": 1920,
+        "height": 1612
       },
       {
         "name": "宵宫",
         "src": "./art/原神/宵宫.webp",
         "width": 1920,
-        "height": 1620
+        "height": 1673
       },
       {
         "name": "尼可",
         "src": "./art/原神/尼可.webp",
         "width": 1920,
-        "height": 1590
+        "height": 1527
       },
       {
         "name": "布伦妮",
         "src": "./art/原神/布伦妮.webp",
         "width": 1920,
-        "height": 1852
+        "height": 1783
       },
       {
         "name": "希格雯",
         "src": "./art/原神/希格雯.webp",
         "width": 1920,
-        "height": 1676
+        "height": 1658
       },
       {
         "name": "希诺宁",
@@ -270,37 +324,37 @@
         "name": "恰斯卡",
         "src": "./art/原神/恰斯卡.webp",
         "width": 1920,
-        "height": 1287
+        "height": 1811
       },
       {
         "name": "托马",
         "src": "./art/原神/托马.webp",
         "width": 1920,
-        "height": 1650
+        "height": 1606
       },
       {
         "name": "提纳里",
         "src": "./art/原神/提纳里.webp",
         "width": 1920,
-        "height": 1870
+        "height": 1891
       },
       {
         "name": "早柚",
         "src": "./art/原神/早柚.webp",
         "width": 1920,
-        "height": 1322
+        "height": 1277
       },
       {
         "name": "杜林",
         "src": "./art/原神/杜林.webp",
         "width": 1920,
-        "height": 1281
+        "height": 1172
       },
       {
         "name": "林尼",
         "src": "./art/原神/林尼.webp",
         "width": 1920,
-        "height": 1401
+        "height": 1405
       },
       {
         "name": "枫原万叶",
@@ -311,146 +365,182 @@
       {
         "name": "柯莱",
         "src": "./art/原神/柯莱.webp",
-        "width": 1920,
-        "height": 1719
+        "width": 1847,
+        "height": 1920
       },
       {
         "name": "桑多涅",
         "src": "./art/原神/桑多涅.webp",
         "width": 1920,
-        "height": 1495
+        "height": 1420
       },
       {
         "name": "梦见月瑞希",
         "src": "./art/原神/梦见月瑞希.webp",
         "width": 1920,
-        "height": 1566
+        "height": 1529
       },
       {
         "name": "欧洛伦",
         "src": "./art/原神/欧洛伦.webp",
         "width": 1920,
-        "height": 1631
+        "height": 1402
       },
       {
         "name": "沃雅妮莎",
         "src": "./art/原神/沃雅妮莎.webp",
         "width": 1920,
-        "height": 1527
+        "height": 1451
       },
       {
         "name": "法尔伽",
         "src": "./art/原神/法尔伽.webp",
         "width": 1920,
-        "height": 1227
+        "height": 1150
       },
       {
         "name": "洛恩",
         "src": "./art/原神/洛恩.webp",
         "width": 1920,
-        "height": 1534
+        "height": 1281
       },
       {
         "name": "流浪者",
         "src": "./art/原神/流浪者.webp",
         "width": 1920,
-        "height": 1613
+        "height": 1775
       },
       {
         "name": "温迪",
         "src": "./art/原神/温迪.webp",
-        "width": 1920,
-        "height": 1662
+        "width": 1758,
+        "height": 1920
       },
       {
         "name": "烟绯",
         "src": "./art/原神/烟绯.webp",
         "width": 1920,
-        "height": 1416
+        "height": 1354
       },
       {
         "name": "爱可菲",
         "src": "./art/原神/爱可菲.webp",
         "width": 1920,
-        "height": 1564
+        "height": 1511
       },
       {
         "name": "爱诺",
         "src": "./art/原神/爱诺.webp",
-        "width": 1920,
+        "width": 1829,
         "height": 1920
       },
       {
         "name": "玛拉妮",
         "src": "./art/原神/玛拉妮.webp",
         "width": 1920,
-        "height": 1838
+        "height": 1796
       },
       {
         "name": "玛薇卡",
         "src": "./art/原神/玛薇卡.webp",
         "width": 1920,
-        "height": 1443
+        "height": 1865
       },
       {
         "name": "珊瑚宫心海",
         "src": "./art/原神/珊瑚宫心海.webp",
-        "width": 1920,
-        "height": 1764
+        "width": 1879,
+        "height": 1920
       },
       {
         "name": "珐露珊",
         "src": "./art/原神/珐露珊.webp",
         "width": 1920,
-        "height": 1783
+        "height": 1902
       },
       {
         "name": "班尼特",
-        "src": "./art/原神/班尼特.webp",
+        "src": "./art/原神/班尼特_1.webp",
         "width": 1920,
-        "height": 1773
+        "height": 1760
+      },
+      {
+        "name": "班尼特",
+        "src": "./art/原神/班尼特_2.webp",
+        "width": 1920,
+        "height": 1565
       },
       {
         "name": "琳妮特",
         "src": "./art/原神/琳妮特.webp",
         "width": 1920,
-        "height": 1842
+        "height": 1820
       },
       {
         "name": "琴",
-        "src": "./art/原神/琴.webp",
+        "src": "./art/原神/琴_1.webp",
         "width": 1920,
+        "height": 1879
+      },
+      {
+        "name": "琴",
+        "src": "./art/原神/琴_2.webp",
+        "width": 1920,
+        "height": 1901
+      },
+      {
+        "name": "琴",
+        "src": "./art/原神/琴_3.webp",
+        "width": 1920,
+        "height": 1715
+      },
+      {
+        "name": "瑶瑶",
+        "src": "./art/原神/瑶瑶_1.webp",
+        "width": 1666,
         "height": 1920
       },
       {
         "name": "瑶瑶",
-        "src": "./art/原神/瑶瑶.webp",
-        "width": 1920,
-        "height": 1868
+        "src": "./art/原神/瑶瑶_2.webp",
+        "width": 1918,
+        "height": 1920
       },
       {
         "name": "瓦列里",
         "src": "./art/原神/瓦列里.webp",
         "width": 1920,
-        "height": 1673
+        "height": 1596
       },
       {
         "name": "瓦雷莎",
         "src": "./art/原神/瓦雷莎.webp",
         "width": 1920,
-        "height": 1434
+        "height": 1358
       },
       {
         "name": "甘雨",
-        "src": "./art/原神/甘雨.webp",
+        "src": "./art/原神/甘雨_1.webp",
         "width": 1920,
-        "height": 1646
+        "height": 1920
+      },
+      {
+        "name": "甘雨",
+        "src": "./art/原神/甘雨_2.webp",
+        "width": 1920,
+        "height": 1628
       },
       {
         "name": "申鹤",
-        "src": "./art/原神/申鹤.webp",
+        "src": "./art/原神/申鹤_1.webp",
         "width": 1920,
-        "height": 1643
+        "height": 1707
+      },
+      {
+        "name": "申鹤",
+        "src": "./art/原神/申鹤_2.webp",
+        "width": 1920,
+        "height": 1653
       },
       {
         "name": "白术",
@@ -462,102 +552,144 @@
         "name": "砂糖",
         "src": "./art/原神/砂糖.webp",
         "width": 1920,
-        "height": 1698
+        "height": 1814
       },
       {
         "name": "神里绫人",
         "src": "./art/原神/神里绫人.webp",
         "width": 1920,
-        "height": 1702
+        "height": 1629
       },
       {
         "name": "神里绫华",
-        "src": "./art/原神/神里绫华.webp",
+        "src": "./art/原神/神里绫华_1.webp",
         "width": 1920,
-        "height": 1826
+        "height": 1648
+      },
+      {
+        "name": "神里绫华",
+        "src": "./art/原神/神里绫华_2.webp",
+        "width": 1560,
+        "height": 1920
       },
       {
         "name": "米卡",
         "src": "./art/原神/米卡.webp",
-        "width": 1920,
+        "width": 1711,
         "height": 1920
       },
       {
         "name": "米提亚",
         "src": "./art/原神/米提亚.webp",
         "width": 1920,
-        "height": 1707
+        "height": 1435
       },
       {
         "name": "纳西妲",
         "src": "./art/原神/纳西妲.webp",
         "width": 1920,
-        "height": 1563
+        "height": 1793
       },
       {
         "name": "绮良良",
-        "src": "./art/原神/绮良良.webp",
+        "src": "./art/原神/绮良良_1.webp",
         "width": 1920,
-        "height": 1645
+        "height": 1515
+      },
+      {
+        "name": "绮良良",
+        "src": "./art/原神/绮良良_2.webp",
+        "width": 1920,
+        "height": 1263
       },
       {
         "name": "罗莎莉亚",
-        "src": "./art/原神/罗莎莉亚.webp",
+        "src": "./art/原神/罗莎莉亚_1.webp",
         "width": 1920,
-        "height": 1724
+        "height": 1708
+      },
+      {
+        "name": "罗莎莉亚",
+        "src": "./art/原神/罗莎莉亚_2.webp",
+        "width": 1920,
+        "height": 1707
       },
       {
         "name": "胡桃",
-        "src": "./art/原神/胡桃.webp",
+        "src": "./art/原神/胡桃_1.webp",
         "width": 1920,
-        "height": 1626
+        "height": 1648
+      },
+      {
+        "name": "胡桃",
+        "src": "./art/原神/胡桃_2.webp",
+        "width": 1920,
+        "height": 1900
       },
       {
         "name": "艾尔海森",
         "src": "./art/原神/艾尔海森.webp",
         "width": 1920,
-        "height": 1630
+        "height": 1627
       },
       {
         "name": "艾梅莉埃",
         "src": "./art/原神/艾梅莉埃.webp",
         "width": 1920,
-        "height": 1641
+        "height": 1808
       },
       {
         "name": "芙宁娜",
         "src": "./art/原神/芙宁娜.webp",
         "width": 1920,
-        "height": 1733
+        "height": 1756
       },
       {
         "name": "芭芭拉",
-        "src": "./art/原神/芭芭拉.webp",
+        "src": "./art/原神/芭芭拉_1.webp",
         "width": 1920,
-        "height": 1851
+        "height": 1789
+      },
+      {
+        "name": "芭芭拉",
+        "src": "./art/原神/芭芭拉_2.webp",
+        "width": 1920,
+        "height": 1668
       },
       {
         "name": "茜特菈莉",
-        "src": "./art/原神/茜特菈莉.webp",
+        "src": "./art/原神/茜特菈莉_1.webp",
         "width": 1920,
-        "height": 1408
+        "height": 1405
+      },
+      {
+        "name": "茜特菈莉",
+        "src": "./art/原神/茜特菈莉_2.webp",
+        "width": 1777,
+        "height": 1920
       },
       {
         "name": "荒泷一斗",
         "src": "./art/原神/荒泷一斗.webp",
         "width": 1920,
-        "height": 1638
+        "height": 1563
       },
       {
         "name": "莉奈娅",
         "src": "./art/原神/莉奈娅.webp",
         "width": 1920,
-        "height": 1492
+        "height": 1371
       },
       {
         "name": "莫娜",
-        "src": "./art/原神/莫娜.webp",
-        "width": 1920,
+        "src": "./art/原神/莫娜_1.webp",
+        "width": 1918,
+        "height": 1920
+      },
+      {
+        "name": "莫娜",
+        "src": "./art/原神/莫娜_2.webp",
+        "width": 1918,
         "height": 1920
       },
       {
@@ -570,79 +702,91 @@
         "name": "莱欧斯利",
         "src": "./art/原神/莱欧斯利.webp",
         "width": 1920,
-        "height": 1125
+        "height": 1846
       },
       {
         "name": "菈乌玛",
         "src": "./art/原神/菈乌玛.webp",
         "width": 1920,
-        "height": 1715
+        "height": 1575
       },
       {
         "name": "菲林斯",
         "src": "./art/原神/菲林斯.webp",
         "width": 1920,
-        "height": 1373
+        "height": 1232
       },
       {
         "name": "菲米尼",
         "src": "./art/原神/菲米尼.webp",
         "width": 1920,
-        "height": 1755
+        "height": 1758
       },
       {
         "name": "菲谢尔",
-        "src": "./art/原神/菲谢尔.webp",
-        "width": 1920,
-        "height": 1848
+        "src": "./art/原神/菲谢尔_1.webp",
+        "width": 1601,
+        "height": 1920
+      },
+      {
+        "name": "菲谢尔",
+        "src": "./art/原神/菲谢尔_2.webp",
+        "width": 1764,
+        "height": 1920
       },
       {
         "name": "蓝砚",
         "src": "./art/原神/蓝砚.webp",
         "width": 1920,
-        "height": 1638
+        "height": 1594
       },
       {
         "name": "薇斯纳",
         "src": "./art/原神/薇斯纳.webp",
         "width": 1920,
-        "height": 1494
+        "height": 1419
       },
       {
         "name": "行秋",
-        "src": "./art/原神/行秋.webp",
-        "width": 1920,
-        "height": 1834
+        "src": "./art/原神/行秋_1.webp",
+        "width": 1653,
+        "height": 1920
+      },
+      {
+        "name": "行秋",
+        "src": "./art/原神/行秋_2.webp",
+        "width": 1717,
+        "height": 1920
       },
       {
         "name": "诺艾尔",
         "src": "./art/原神/诺艾尔.webp",
         "width": 1920,
-        "height": 1882
+        "height": 1730
       },
       {
         "name": "赛索斯",
         "src": "./art/原神/赛索斯.webp",
         "width": 1920,
-        "height": 1637
+        "height": 1516
       },
       {
         "name": "赛诺",
         "src": "./art/原神/赛诺.webp",
-        "width": 1920,
-        "height": 1895
+        "width": 1817,
+        "height": 1920
       },
       {
         "name": "辛焱",
         "src": "./art/原神/辛焱.webp",
         "width": 1920,
-        "height": 1408
+        "height": 1826
       },
       {
         "name": "达妮卡",
         "src": "./art/原神/达妮卡.webp",
-        "width": 1700,
-        "height": 1024
+        "width": 1920,
+        "height": 1200
       },
       {
         "name": "达达利亚",
@@ -652,15 +796,21 @@
       },
       {
         "name": "迪卢克",
-        "src": "./art/原神/迪卢克.webp",
+        "src": "./art/原神/迪卢克_1.webp",
         "width": 1669,
+        "height": 1920
+      },
+      {
+        "name": "迪卢克",
+        "src": "./art/原神/迪卢克_2.webp",
+        "width": 1920,
         "height": 1920
       },
       {
         "name": "迪奥娜",
         "src": "./art/原神/迪奥娜.webp",
-        "width": 1920,
-        "height": 1862
+        "width": 1891,
+        "height": 1920
       },
       {
         "name": "迪希雅",
@@ -670,81 +820,93 @@
       },
       {
         "name": "那维莱特",
-        "src": "./art/原神/那维莱特.webp",
+        "src": "./art/原神/那维莱特_1.webp",
         "width": 1920,
-        "height": 1241
+        "height": 1423
+      },
+      {
+        "name": "那维莱特",
+        "src": "./art/原神/那维莱特_2.webp",
+        "width": 1920,
+        "height": 1291
       },
       {
         "name": "重云",
         "src": "./art/原神/重云.webp",
         "width": 1920,
-        "height": 1706
+        "height": 1809
       },
       {
         "name": "钟离",
         "src": "./art/原神/钟离.webp",
-        "width": 1920,
-        "height": 1815
+        "width": 1521,
+        "height": 1920
       },
       {
         "name": "闲云",
         "src": "./art/原神/闲云.webp",
         "width": 1920,
-        "height": 1694
+        "height": 1893
       },
       {
         "name": "阿罗夏",
         "src": "./art/原神/阿罗夏.webp",
         "width": 1920,
-        "height": 1819
+        "height": 1742
       },
       {
         "name": "阿蕾奇诺",
         "src": "./art/原神/阿蕾奇诺.webp",
         "width": 1920,
-        "height": 1408
+        "height": 1675
       },
       {
         "name": "阿贝多",
         "src": "./art/原神/阿贝多.webp",
-        "width": 1920,
-        "height": 1756
+        "width": 1865,
+        "height": 1920
       },
       {
         "name": "雅珂达",
         "src": "./art/原神/雅珂达.webp",
         "width": 1920,
-        "height": 1706
+        "height": 1586
       },
       {
         "name": "雷泽",
         "src": "./art/原神/雷泽.webp",
         "width": 1920,
-        "height": 1747
+        "height": 1793
       },
       {
         "name": "雷电将军",
         "src": "./art/原神/雷电将军.webp",
         "width": 1920,
-        "height": 1770
+        "height": 1784
       },
       {
         "name": "香菱",
-        "src": "./art/原神/香菱.webp",
+        "src": "./art/原神/香菱_1.webp",
         "width": 1920,
-        "height": 1568
+        "height": 1169
+      },
+      {
+        "name": "香菱",
+        "src": "./art/原神/香菱_2.webp",
+        "width": 1820,
+        "height": 1920
       },
       {
         "name": "魈",
         "src": "./art/原神/魈.webp",
         "width": 1920,
-        "height": 1811
+        "height": 1868
       },
       {
         "name": "鹿野院平藏",
         "src": "./art/原神/鹿野院平藏.webp",
-        "width": 1920,
-        "height": 1908
+        "width": 1845,
+        "height": 1920
       }
     ]
   },
@@ -755,13 +917,13 @@
         "name": "Archer",
         "src": "./art/星穹铁道/Archer.webp",
         "width": 1920,
-        "height": 1851
+        "height": 1920
       },
       {
         "name": "Saber",
         "src": "./art/星穹铁道/Saber.webp",
         "width": 1920,
-        "height": 1834
+        "height": 1867
       },
       {
         "name": "万敌",
@@ -772,7 +934,7 @@
       {
         "name": "三月七",
         "src": "./art/星穹铁道/三月七.webp",
-        "width": 1920,
+        "width": 1895,
         "height": 1920
       },
       {
@@ -784,14 +946,14 @@
       {
         "name": "不死途",
         "src": "./art/星穹铁道/不死途.webp",
-        "width": 1920,
+        "width": 1908,
         "height": 1920
       },
       {
         "name": "丹恒",
         "src": "./art/星穹铁道/丹恒.webp",
         "width": 1920,
-        "height": 1541
+        "height": 1793
       },
       {
         "name": "丹恒·腾荒",
@@ -802,13 +964,13 @@
       {
         "name": "丹恒·饮月",
         "src": "./art/星穹铁道/丹恒·饮月.webp",
-        "width": 1920,
+        "width": 1888,
         "height": 1920
       },
       {
         "name": "乱破",
         "src": "./art/星穹铁道/乱破.webp",
-        "width": 1920,
+        "width": 1702,
         "height": 1920
       },
       {
@@ -821,7 +983,7 @@
         "name": "佩拉",
         "src": "./art/星穹铁道/佩拉.webp",
         "width": 1920,
-        "height": 1545
+        "height": 1779
       },
       {
         "name": "停云",
@@ -856,7 +1018,7 @@
       {
         "name": "千冶·刃",
         "src": "./art/星穹铁道/千冶·刃.webp",
-        "width": 1920,
+        "width": 1627,
         "height": 1920
       },
       {
@@ -892,7 +1054,7 @@
       {
         "name": "姬子",
         "src": "./art/星穹铁道/姬子.webp",
-        "width": 1920,
+        "width": 1866,
         "height": 1920
       },
       {
@@ -904,7 +1066,7 @@
       {
         "name": "娜塔莎",
         "src": "./art/星穹铁道/娜塔莎.webp",
-        "width": 1920,
+        "width": 1527,
         "height": 1920
       },
       {
@@ -916,7 +1078,7 @@
       {
         "name": "布洛妮娅",
         "src": "./art/星穹铁道/布洛妮娅.webp",
-        "width": 1920,
+        "width": 1919,
         "height": 1920
       },
       {
@@ -929,7 +1091,7 @@
         "name": "希露瓦",
         "src": "./art/星穹铁道/希露瓦.webp",
         "width": 1920,
-        "height": 1439
+        "height": 1553
       },
       {
         "name": "开拓者·同谐",
@@ -970,13 +1132,13 @@
       {
         "name": "开拓者·毁灭",
         "src": "./art/星穹铁道/开拓者·毁灭_1.webp",
-        "width": 1920,
+        "width": 1845,
         "height": 1920
       },
       {
         "name": "开拓者·毁灭",
         "src": "./art/星穹铁道/开拓者·毁灭_2.webp",
-        "width": 1920,
+        "width": 1845,
         "height": 1920
       },
       {
@@ -1000,7 +1162,7 @@
       {
         "name": "忘归人",
         "src": "./art/星穹铁道/忘归人.webp",
-        "width": 1920,
+        "width": 1875,
         "height": 1920
       },
       {
@@ -1013,12 +1175,12 @@
         "name": "昔涟",
         "src": "./art/星穹铁道/昔涟.webp",
         "width": 1920,
-        "height": 1871
+        "height": 1920
       },
       {
         "name": "星期日",
         "src": "./art/星穹铁道/星期日.webp",
-        "width": 1560,
+        "width": 1330,
         "height": 1650
       },
       {
@@ -1048,7 +1210,7 @@
       {
         "name": "桑博",
         "src": "./art/星穹铁道/桑博.webp",
-        "width": 1920,
+        "width": 1871,
         "height": 1920
       },
       {
@@ -1066,7 +1228,7 @@
       {
         "name": "流萤",
         "src": "./art/星穹铁道/流萤.webp",
-        "width": 1920,
+        "width": 1824,
         "height": 1920
       },
       {
@@ -1078,14 +1240,14 @@
       {
         "name": "火花",
         "src": "./art/星穹铁道/火花.webp",
-        "width": 1920,
+        "width": 1845,
         "height": 1920
       },
       {
         "name": "灵砂",
         "src": "./art/星穹铁道/灵砂.webp",
         "width": 1920,
-        "height": 1819
+        "height": 1892
       },
       {
         "name": "爻光",
@@ -1102,7 +1264,7 @@
       {
         "name": "瓦尔特",
         "src": "./art/星穹铁道/瓦尔特.webp",
-        "width": 1920,
+        "width": 1831,
         "height": 1920
       },
       {
@@ -1126,7 +1288,7 @@
       {
         "name": "真理医生",
         "src": "./art/星穹铁道/真理医生.webp",
-        "width": 1920,
+        "width": 1800,
         "height": 1920
       },
       {
@@ -1192,7 +1354,7 @@
       {
         "name": "翡翠",
         "src": "./art/星穹铁道/翡翠.webp",
-        "width": 1920,
+        "width": 1828,
         "height": 1920
       },
       {
@@ -1204,7 +1366,7 @@
       {
         "name": "艾丝妲",
         "src": "./art/星穹铁道/艾丝妲.webp",
-        "width": 1920,
+        "width": 1903,
         "height": 1920
       },
       {
@@ -1216,7 +1378,7 @@
       {
         "name": "花火",
         "src": "./art/星穹铁道/花火.webp",
-        "width": 1920,
+        "width": 1767,
         "height": 1920
       },
       {
@@ -1234,7 +1396,7 @@
       {
         "name": "貊泽",
         "src": "./art/星穹铁道/貊泽.webp",
-        "width": 1920,
+        "width": 1584,
         "height": 1920
       },
       {
@@ -1258,7 +1420,7 @@
       {
         "name": "那刻夏",
         "src": "./art/星穹铁道/那刻夏.webp",
-        "width": 1920,
+        "width": 1909,
         "height": 1920
       },
       {
@@ -1270,7 +1432,7 @@
       {
         "name": "银狼",
         "src": "./art/星穹铁道/银狼.webp",
-        "width": 1920,
+        "width": 1897,
         "height": 1920
       },
       {
@@ -1295,7 +1457,7 @@
         "name": "阮·梅",
         "src": "./art/星穹铁道/阮·梅.webp",
         "width": 1920,
-        "height": 1866
+        "height": 1892
       },
       {
         "name": "阿兰",
@@ -1318,7 +1480,7 @@
       {
         "name": "青雀",
         "src": "./art/星穹铁道/青雀.webp",
-        "width": 1920,
+        "width": 1849,
         "height": 1920
       },
       {
@@ -1342,7 +1504,7 @@
       {
         "name": "黄泉",
         "src": "./art/星穹铁道/黄泉.webp",
-        "width": 1920,
+        "width": 1762,
         "height": 1920
       },
       {
