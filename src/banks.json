@@ -225,6 +225,12 @@
         "height": 1772
       },
       {
+        "name": "安娜丝塔夏",
+        "src": "./art/原神/安娜丝塔夏.webp",
+        "width": 1920,
+        "height": 960
+      },
+      {
         "name": "安柏",
         "src": "./art/原神/安柏.webp",
         "width": 1920,
@@ -633,6 +639,12 @@
         "height": 1408
       },
       {
+        "name": "达妮卡",
+        "src": "./art/原神/达妮卡.webp",
+        "width": 1700,
+        "height": 1024
+      },
+      {
         "name": "达达利亚",
         "src": "./art/原神/达达利亚.webp",
         "width": 1920,
@@ -740,10 +752,64 @@
     "title": "星穹铁道",
     "pictures": [
       {
+        "name": "Archer",
+        "src": "./art/星穹铁道/Archer.webp",
+        "width": 1920,
+        "height": 1851
+      },
+      {
+        "name": "Saber",
+        "src": "./art/星穹铁道/Saber.webp",
+        "width": 1920,
+        "height": 1834
+      },
+      {
+        "name": "万敌",
+        "src": "./art/星穹铁道/万敌.webp",
+        "width": 1920,
+        "height": 1633
+      },
+      {
+        "name": "三月七",
+        "src": "./art/星穹铁道/三月七.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "三月七·巡猎",
+        "src": "./art/星穹铁道/三月七·巡猎.webp",
+        "width": 1920,
+        "height": 1722
+      },
+      {
+        "name": "不死途",
+        "src": "./art/星穹铁道/不死途.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "丹恒",
+        "src": "./art/星穹铁道/丹恒.webp",
+        "width": 1920,
+        "height": 1541
+      },
+      {
         "name": "丹恒·腾荒",
         "src": "./art/星穹铁道/丹恒·腾荒.webp",
         "width": 1920,
         "height": 1695
+      },
+      {
+        "name": "丹恒·饮月",
+        "src": "./art/星穹铁道/丹恒·饮月.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "乱破",
+        "src": "./art/星穹铁道/乱破.webp",
+        "width": 1920,
+        "height": 1920
       },
       {
         "name": "云璃",
@@ -752,10 +818,34 @@
         "height": 1898
       },
       {
+        "name": "佩拉",
+        "src": "./art/星穹铁道/佩拉.webp",
+        "width": 1920,
+        "height": 1545
+      },
+      {
+        "name": "停云",
+        "src": "./art/星穹铁道/停云.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
         "name": "克拉拉",
         "src": "./art/星穹铁道/克拉拉.webp",
         "width": 1920,
         "height": 1781
+      },
+      {
+        "name": "刃",
+        "src": "./art/星穹铁道/刃.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "刻律德菈",
+        "src": "./art/星穹铁道/刻律德菈.webp",
+        "width": 1920,
+        "height": 1920
       },
       {
         "name": "加拉赫",
@@ -770,16 +860,34 @@
         "height": 1920
       },
       {
+        "name": "卡芙卡",
+        "src": "./art/星穹铁道/卡芙卡.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
         "name": "卢卡",
         "src": "./art/星穹铁道/卢卡.webp",
         "width": 1920,
         "height": 1920
       },
       {
+        "name": "吉尔伽美什",
+        "src": "./art/星穹铁道/吉尔伽美什.webp",
+        "width": 1920,
+        "height": 1656
+      },
+      {
         "name": "大丽花",
         "src": "./art/星穹铁道/大丽花.webp",
         "width": 1920,
         "height": 1853
+      },
+      {
+        "name": "大黑塔",
+        "src": "./art/星穹铁道/大黑塔.webp",
+        "width": 1920,
+        "height": 1902
       },
       {
         "name": "姬子",
@@ -806,6 +914,36 @@
         "height": 1613
       },
       {
+        "name": "布洛妮娅",
+        "src": "./art/星穹铁道/布洛妮娅.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "希儿",
+        "src": "./art/星穹铁道/希儿.webp",
+        "width": 1920,
+        "height": 1753
+      },
+      {
+        "name": "希露瓦",
+        "src": "./art/星穹铁道/希露瓦.webp",
+        "width": 1920,
+        "height": 1439
+      },
+      {
+        "name": "开拓者·同谐",
+        "src": "./art/星穹铁道/开拓者·同谐_1.webp",
+        "width": 1920,
+        "height": 1869
+      },
+      {
+        "name": "开拓者·同谐",
+        "src": "./art/星穹铁道/开拓者·同谐_2.webp",
+        "width": 1920,
+        "height": 1868
+      },
+      {
         "name": "开拓者·存护",
         "src": "./art/星穹铁道/开拓者·存护_1.webp",
         "width": 1920,
@@ -814,6 +952,18 @@
       {
         "name": "开拓者·存护",
         "src": "./art/星穹铁道/开拓者·存护_2.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "开拓者·欢愉",
+        "src": "./art/星穹铁道/开拓者·欢愉_1.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "开拓者·欢愉",
+        "src": "./art/星穹铁道/开拓者·欢愉_2.webp",
         "width": 1920,
         "height": 1920
       },
@@ -830,6 +980,24 @@
         "height": 1920
       },
       {
+        "name": "开拓者·记忆",
+        "src": "./art/星穹铁道/开拓者·记忆_1.webp",
+        "width": 1920,
+        "height": 1895
+      },
+      {
+        "name": "开拓者·记忆",
+        "src": "./art/星穹铁道/开拓者·记忆_2.webp",
+        "width": 1920,
+        "height": 1895
+      },
+      {
+        "name": "彦卿",
+        "src": "./art/星穹铁道/彦卿.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
         "name": "忘归人",
         "src": "./art/星穹铁道/忘归人.webp",
         "width": 1920,
@@ -842,10 +1010,46 @@
         "height": 1846
       },
       {
+        "name": "昔涟",
+        "src": "./art/星穹铁道/昔涟.webp",
+        "width": 1920,
+        "height": 1871
+      },
+      {
+        "name": "星期日",
+        "src": "./art/星穹铁道/星期日.webp",
+        "width": 1560,
+        "height": 1650
+      },
+      {
+        "name": "星神★阿哈",
+        "src": "./art/星穹铁道/星神★阿哈.webp",
+        "width": 1920,
+        "height": 1864
+      },
+      {
+        "name": "景元",
+        "src": "./art/星穹铁道/景元.webp",
+        "width": 1920,
+        "height": 1753
+      },
+      {
+        "name": "杰帕德",
+        "src": "./art/星穹铁道/杰帕德.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
         "name": "桂乃芬",
         "src": "./art/星穹铁道/桂乃芬.webp",
         "width": 1920,
         "height": 1837
+      },
+      {
+        "name": "桑博",
+        "src": "./art/星穹铁道/桑博.webp",
+        "width": 1920,
+        "height": 1920
       },
       {
         "name": "椒丘",
@@ -890,16 +1094,76 @@
         "height": 1920
       },
       {
+        "name": "玲可",
+        "src": "./art/星穹铁道/玲可.webp",
+        "width": 1920,
+        "height": 1775
+      },
+      {
+        "name": "瓦尔特",
+        "src": "./art/星穹铁道/瓦尔特.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
         "name": "白厄",
         "src": "./art/星穹铁道/白厄.webp",
         "width": 1920,
         "height": 1891
       },
       {
+        "name": "白露",
+        "src": "./art/星穹铁道/白露.webp",
+        "width": 1920,
+        "height": 1671
+      },
+      {
+        "name": "真珠",
+        "src": "./art/星穹铁道/真珠.webp",
+        "width": 1920,
+        "height": 1615
+      },
+      {
+        "name": "真理医生",
+        "src": "./art/星穹铁道/真理医生.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
         "name": "知更鸟",
         "src": "./art/星穹铁道/知更鸟.webp",
         "width": 1920,
         "height": 1920
+      },
+      {
+        "name": "知更鸟·晴歌",
+        "src": "./art/星穹铁道/知更鸟·晴歌.webp",
+        "width": 1920,
+        "height": 1894
+      },
+      {
+        "name": "砂金",
+        "src": "./art/星穹铁道/砂金.webp",
+        "width": 1920,
+        "height": 1883
+      },
+      {
+        "name": "砂金·戏浪",
+        "src": "./art/星穹铁道/砂金·戏浪.webp",
+        "width": 1920,
+        "height": 1898
+      },
+      {
+        "name": "符玄",
+        "src": "./art/星穹铁道/符玄.webp",
+        "width": 1920,
+        "height": 1882
+      },
+      {
+        "name": "米沙",
+        "src": "./art/星穹铁道/米沙.webp",
+        "width": 1920,
+        "height": 1765
       },
       {
         "name": "素裳",
@@ -914,10 +1178,52 @@
         "height": 1920
       },
       {
+        "name": "缇宝",
+        "src": "./art/星穹铁道/缇宝.webp",
+        "width": 1920,
+        "height": 1762
+      },
+      {
+        "name": "罗刹",
+        "src": "./art/星穹铁道/罗刹.webp",
+        "width": 1920,
+        "height": 1611
+      },
+      {
+        "name": "翡翠",
+        "src": "./art/星穹铁道/翡翠.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "耀嘉音",
+        "src": "./art/星穹铁道/耀嘉音.webp",
+        "width": 1920,
+        "height": 1898
+      },
+      {
         "name": "艾丝妲",
         "src": "./art/星穹铁道/艾丝妲.webp",
         "width": 1920,
         "height": 1920
+      },
+      {
+        "name": "艾莲",
+        "src": "./art/星穹铁道/艾莲.webp",
+        "width": 1920,
+        "height": 1834
+      },
+      {
+        "name": "花火",
+        "src": "./art/星穹铁道/花火.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "藿藿",
+        "src": "./art/星穹铁道/藿藿.webp",
+        "width": 1920,
+        "height": 1848
       },
       {
         "name": "虎克",
@@ -926,10 +1232,130 @@
         "height": 1513
       },
       {
+        "name": "貊泽",
+        "src": "./art/星穹铁道/貊泽.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "赛飞儿",
+        "src": "./art/星穹铁道/赛飞儿.webp",
+        "width": 1920,
+        "height": 1763
+      },
+      {
+        "name": "远坂凛",
+        "src": "./art/星穹铁道/远坂凛.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "遐蝶",
+        "src": "./art/星穹铁道/遐蝶.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "那刻夏",
+        "src": "./art/星穹铁道/那刻夏.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
         "name": "银枝",
         "src": "./art/星穹铁道/银枝.webp",
         "width": 1920,
         "height": 1840
+      },
+      {
+        "name": "银狼",
+        "src": "./art/星穹铁道/银狼.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "银狼LV.999",
+        "src": "./art/星穹铁道/银狼LV.999.webp",
+        "width": 1920,
+        "height": 1822
+      },
+      {
+        "name": "镜流",
+        "src": "./art/星穹铁道/镜流.webp",
+        "width": 1920,
+        "height": 1881
+      },
+      {
+        "name": "长夜月",
+        "src": "./art/星穹铁道/长夜月.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "阮·梅",
+        "src": "./art/星穹铁道/阮·梅.webp",
+        "width": 1920,
+        "height": 1866
+      },
+      {
+        "name": "阿兰",
+        "src": "./art/星穹铁道/阿兰.webp",
+        "width": 1920,
+        "height": 1910
+      },
+      {
+        "name": "阿格莱雅",
+        "src": "./art/星穹铁道/阿格莱雅.webp",
+        "width": 1920,
+        "height": 1818
+      },
+      {
+        "name": "雪衣",
+        "src": "./art/星穹铁道/雪衣.webp",
+        "width": 1920,
+        "height": 1909
+      },
+      {
+        "name": "青雀",
+        "src": "./art/星穹铁道/青雀.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "风堇",
+        "src": "./art/星穹铁道/风堇.webp",
+        "width": 1920,
+        "height": 1726
+      },
+      {
+        "name": "飞霄",
+        "src": "./art/星穹铁道/飞霄.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "驭空",
+        "src": "./art/星穹铁道/驭空.webp",
+        "width": 1920,
+        "height": 1870
+      },
+      {
+        "name": "黄泉",
+        "src": "./art/星穹铁道/黄泉.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "黑塔",
+        "src": "./art/星穹铁道/黑塔.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "黑天鹅",
+        "src": "./art/星穹铁道/黑天鹅.webp",
+        "width": 1920,
+        "height": 1593
       }
     ]
   }
