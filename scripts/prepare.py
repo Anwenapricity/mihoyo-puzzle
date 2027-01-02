@@ -28,7 +28,7 @@ root = Path(__file__).resolve().parents[1]
 index = root / 'src' / 'banks.json'
 output = root / 'public' / 'art'
 output.mkdir(parents=True, exist_ok=True)
-archives = {'原神_旧版', '原神_新版'}
+archives = {'原神_旧版', '原神_新版', '星穹铁道_旧版', '星穹铁道_新版'}
 sources = sorted(((d.name, d) for d in (root / 'banks').glob('*')
                   if d.is_dir() and d.name not in archives),
                  key=lambda item: (item[0] != '原神', item[0]))

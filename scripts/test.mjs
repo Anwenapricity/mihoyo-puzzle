@@ -262,6 +262,7 @@ try {
         await $('.board button').first().click()
         const name=artworkName(await $('.board img').getAttribute('src'))
         assert.equal(await $('.info strong').textContent(),'1500')
+        const inputTop=(await input.boundingBox()).y
         if(!perfect && i===0){
           await $('.give-up').click()
           assert((await $('.info').innerText()).includes('揭晓答案'))
@@ -283,6 +284,10 @@ try {
         }
         assert((await $('.info').innerText()).includes(name))
         assert.equal(await $('.write-in').count(),0)
+        assert.equal((await $('.next').boundingBox()).y,inputTop)
+        const streak=perfect?i+1:Math.max(0,i-1)
+        assert.equal(await $('.play').getAttribute('data-flame'),streak===10?'red':streak>=5?'orange':streak>=3?'blue':'')
+        assert.equal(await $('.streak-burst').count(),[3,5,10].includes(streak)?1:0)
         await $('.next').click()
       }
       const hellScore=perfect?'15000':'11850'

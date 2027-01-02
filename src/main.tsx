@@ -5,7 +5,7 @@ import banks from './banks.json'
 import {matchesName} from './aliases'
 import {levels, verdict, drawPictures, makeRound, framing, names} from './game'
 import './style.css'
-import {Disc3, Volume2, VolumeX} from 'lucide-react'
+import {Disc3, Skull, Volume2, VolumeX} from 'lucide-react'
 import {isMuted, play, setMuted, preloadSounds} from './sound'
 
 // The local soundtrack is optional.
@@ -40,6 +40,15 @@ function Star(){
     <path fill="none" stroke="currentColor" d="M24 5L43 24 24 43 5 24Z"/><path fill="#191b20" d="M24 16L27 24 24 32 21 24Z"/>
   </svg>
 }
+function StreakBurst(){
+  return <div className="streak-burst" aria-hidden="true">
+    <svg width="100%" height="100%">
+      <rect width="100%" height="100%" rx="12" pathLength="100"/>
+      <rect width="100%" height="100%" rx="12" pathLength="100"/>
+    </svg>
+    {[0,1,2,3].map(i=><div className="sparks" key={i}><Star/><Star/><Star/></div>)}
+  </div>
+}
 function App(){
   const music=useRef<HTMLAudioElement>(null)
   const [spinning,setSpinning]=useState(false)
@@ -49,11 +58,26 @@ function App(){
   function playMusic(){
     const player=music.current
     if(!player?.paused) return
-    player.volume=.2
+    player.volume=.3
     void player.play().catch(error=>{
-      if(error.name!=='AbortError' && player.paused) setMusicOn(false)
+      if(error.name!=='AbortError' && error.name!=='NotAllowedError' && player.paused) setMusicOn(false)
     })
   }
+  useEffect(()=>{
+    if(!track || !musicOn) return
+    playMusic()
+    // Retry on a permitted gesture if the browser blocked autoplay.
+    function retry(event:Event){
+      if(event.target instanceof Element && event.target.closest('.music')) return
+      playMusic()
+    }
+    document.addEventListener('click',retry,true)
+    document.addEventListener('keydown',retry,true)
+    return ()=>{
+      document.removeEventListener('click',retry,true)
+      document.removeEventListener('keydown',retry,true)
+    }
+  },[musicOn])
   function toggleMusic(){
     if(musicOn) music.current?.pause()
     else playMusic()
@@ -121,6 +145,7 @@ function App(){
   const [shown,setShown]=useState('')
   const total=answers.reduce((a,b)=>a+b.earned,0)
   const streak=answers.length-1-answers.findLastIndex(a=>a.earned===0)
+  const flame=streak>=10?'red':streak>=5?'orange':streak>=3?'blue':''
   const hits=answers.filter(a=>a.earned).length
   const available=Math.round(points[Math.min(points.length-1,Math.max(0,flips-1))]*multiplier)
   const best=Math.max(0,...records.map(r=>r.score))
@@ -182,7 +207,6 @@ function App(){
   return <div className="game" onClickCapture={event=>{
     const button=(event.target as Element).closest('button')
     if(!button || button.disabled || button.matches('.music,.sound')) return
-    if(musicOn) playMusic()
     if(button.matches('main .gold,.choices button,.write-in button,.board button:not(.zoom,.retry)'))return
     play(button.matches('.levels button,dialog .bank,.pager button')?'select':'tap')
   }}>
@@ -192,20 +216,21 @@ function App(){
         <button className="best" aria-label={'最高分 '+best} onClick={()=>setModal('history')}>
           <Trophy/><span>最高分</span> <strong>{best}</strong>
         </button>
-        <i/><button onClick={()=>setModal('help')}><CircleHelp/>玩法说明</button>
-        <div className="audio-controls">
-        {track && <>
-          <audio ref={music} src={track} loop preload="none" onPlaying={()=>setSpinning(true)}
-            onPause={()=>setSpinning(false)} onWaiting={()=>setSpinning(false)} onError={()=>setSpinning(false)}/>
-          <button className="music" data-spinning={spinning} aria-label="背景音乐" aria-pressed={musicOn}
-            title={musicOn?'关闭背景音乐':'开启背景音乐'} onClick={toggleMusic}>
-            <Disc3/>
+        <i/>
+        <div className="nav-controls">
+          <button className="help" aria-label="玩法说明" title="玩法说明" onClick={()=>setModal('help')}><CircleHelp/></button>
+          {track && <>
+            <audio ref={music} src={track} loop preload="none" onPlaying={()=>setSpinning(true)}
+              onPause={()=>setSpinning(false)} onWaiting={()=>setSpinning(false)} onError={()=>setSpinning(false)}/>
+            <button className="music" data-spinning={spinning} aria-label="背景音乐" aria-pressed={musicOn}
+              title={musicOn?'关闭背景音乐':'开启背景音乐'} onClick={toggleMusic}>
+              <Disc3/>
+            </button>
+          </>}
+          <button className="sound" aria-label="音效" aria-pressed={!silent}
+            title={silent?'开启音效':'关闭音效'} onClick={toggleSound}>
+            {silent?<VolumeX/>:<Volume2/>}
           </button>
-        </>}
-        <button className="sound" aria-label="音效" aria-pressed={!silent}
-          title={silent?'开启音效':'关闭音效'} onClick={toggleSound}>
-          {silent?<VolumeX/>:<Volume2/>}
-        </button>
         </div>
       </nav>
     </header>
@@ -221,7 +246,7 @@ function App(){
         </div>
         <button className="hell" role="switch" aria-checked={hell} aria-label="地狱模式"
           aria-describedby="hell-note" onClick={()=>setHell(!hell)}>
-          <Flame/><span>地狱模式<small id="hell-note">没有选项，全靠实力。积分 ×1.5</small></span>
+          <Skull/><span>地狱模式<small id="hell-note">没有选项，全靠实力。积分 ×1.5</small></span>
           <span className="track" aria-hidden="true"/>
         </button>
         <button className="gold" onClick={start}><span>开始检测</span></button>
@@ -244,11 +269,12 @@ function App(){
           <button aria-label="下一张" onClick={()=>setSlide((slide+1)%gallery.length)}><ChevronRight/></button>
         </div>
       </section>
-    </main> : q ? <main className="play">
+    </main> : q ? <main className="play" data-flame={flame}>
       <div className="status">
         <button aria-label="退出本局" onClick={()=>setModal('exit')}><House/></button>
-        <span>{hell&&<Flame className="hell-mark" aria-label="地狱模式"/>}{label} <strong>{index+1}</strong> / {count} 题</span>
-        <span><Flame/>{streak} 连胜</span><span>总分 <strong>{total}</strong></span>
+        <span>{hell&&<Skull className="hell-mark" aria-label="地狱模式"/>}{label} <strong>{index+1}</strong> / {count} 题</span>
+        <span key={flame} className="streak"><Flame/>{streak} 连胜</span>
+        <span>总分 <strong>{total}</strong></span>
       </div>
       <svg className="tile-mask" aria-hidden="true">
         <defs>
@@ -257,26 +283,29 @@ function App(){
           </clipPath>
         </defs>
       </svg>
-      <div className={'board'+(result?' full':'')} key={index} style={{gridTemplate:"repeat("+size+",1fr) / repeat("+size+",1fr)"}}>
-        <div className="picture">
-          <img key={attempt} src={q.src} fetchPriority="high" draggable={false} alt={result?q.name:''} style={frame}
-            onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>
-        </div>
-        {Array.from({length:points.length},(_,i)=><button key={i} aria-label={'翻开第'+(i+1)+'格'}
-          className={tiles.includes(i)?'open':!result&&closing.includes(i)?'closing':''} disabled={!!result||!loaded||tiles.includes(i)}
-          style={{transitionDelay:result?i*280/points.length+'ms':'0ms'}}
-          onClick={()=>reveal(i)}>
-          <span className="tile-face" onAnimationEnd={e=>{if(e.animationName==='fold-card')finishClose(i)}}>
-            {bank.title==='原神'?<Crystal/>:<Star/>}
-          </span>
-          {(tiles.includes(i)||closing.includes(i))&&!result&&<span className="tile-back" aria-hidden="true">
-            <span style={{left:-(i%size)*100/size+'cqw',top:-Math.floor(i/size)*62.5/size+'cqw'}}>
-              <span style={{...frame,backgroundImage:'url('+JSON.stringify(q.src)+')'}}/>
+      <div className="board-frame">
+        <div className={'board'+(result?' full':'')} key={index} style={{gridTemplate:"repeat("+size+",1fr) / repeat("+size+",1fr)"}}>
+          <div className="picture">
+            <img key={attempt} src={q.src} fetchPriority="high" draggable={false} alt={result?q.name:''} style={frame}
+              onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>
+          </div>
+          {Array.from({length:points.length},(_,i)=><button key={i} aria-label={'翻开第'+(i+1)+'格'}
+            className={tiles.includes(i)?'open':!result&&closing.includes(i)?'closing':''} disabled={!!result||!loaded||tiles.includes(i)}
+            style={{transitionDelay:result?i*280/points.length+'ms':'0ms'}}
+            onClick={()=>reveal(i)}>
+            <span className="tile-face" onAnimationEnd={e=>{if(e.animationName==='fold-card')finishClose(i)}}>
+              {bank.title==='原神'?<Crystal/>:<Star/>}
             </span>
-          </span>}
-        </button>)}
-        {failed&&<button className="retry" onClick={()=>{setFailed(false);setAttempt(attempt+1)}}>加载失败，点击重试</button>}
-        {result&&<button className="zoom" aria-label="查看完整立绘" onClick={()=>setModal('image')}><Images/></button>}
+            {(tiles.includes(i)||closing.includes(i))&&!result&&<span className="tile-back" aria-hidden="true">
+              <span style={{left:-(i%size)*100/size+'cqw',top:-Math.floor(i/size)*62.5/size+'cqw'}}>
+                <span style={{...frame,backgroundImage:'url('+JSON.stringify(q.src)+')'}}/>
+              </span>
+            </span>}
+          </button>)}
+          {failed&&<button className="retry" onClick={()=>{setFailed(false);setAttempt(attempt+1)}}>加载失败，点击重试</button>}
+          {result&&<button className="zoom" aria-label="查看完整立绘" onClick={()=>setModal('image')}><Images/></button>}
+        </div>
+        {result && [3,5,10].includes(streak) && <StreakBurst/>}
       </div>
       <div className="info" aria-live="polite">
         {result?<><strong>{result.earned?'答对了！':result.choice===null?'揭晓答案 ·':'答错了，答案是'} {q.name}</strong><b>+{result.earned} 分</b></>:

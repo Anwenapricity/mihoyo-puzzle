@@ -933,9 +933,15 @@
       },
       {
         "name": "三月七",
-        "src": "./art/星穹铁道/三月七.webp",
+        "src": "./art/星穹铁道/三月七_1.webp",
         "width": 1895,
         "height": 1920
+      },
+      {
+        "name": "三月七",
+        "src": "./art/星穹铁道/三月七_2.webp",
+        "width": 1920,
+        "height": 1819
       },
       {
         "name": "三月七·巡猎",
@@ -1162,7 +1168,7 @@
       {
         "name": "忘归人",
         "src": "./art/星穹铁道/忘归人.webp",
-        "width": 1875,
+        "width": 1792,
         "height": 1920
       },
       {
@@ -1180,14 +1186,20 @@
       {
         "name": "星期日",
         "src": "./art/星穹铁道/星期日.webp",
-        "width": 1330,
-        "height": 1650
+        "width": 1703,
+        "height": 1920
       },
       {
         "name": "星神★阿哈",
-        "src": "./art/星穹铁道/星神★阿哈.webp",
+        "src": "./art/星穹铁道/星神★阿哈_1.webp",
         "width": 1920,
         "height": 1864
+      },
+      {
+        "name": "星神★阿哈",
+        "src": "./art/星穹铁道/星神★阿哈_2.webp",
+        "width": 1920,
+        "height": 1920
       },
       {
         "name": "景元",
@@ -1227,8 +1239,14 @@
       },
       {
         "name": "流萤",
-        "src": "./art/星穹铁道/流萤.webp",
+        "src": "./art/星穹铁道/流萤_1.webp",
         "width": 1824,
+        "height": 1920
+      },
+      {
+        "name": "流萤",
+        "src": "./art/星穹铁道/流萤_2.webp",
+        "width": 1562,
         "height": 1920
       },
       {
@@ -1239,9 +1257,15 @@
       },
       {
         "name": "火花",
-        "src": "./art/星穹铁道/火花.webp",
+        "src": "./art/星穹铁道/火花_1.webp",
         "width": 1845,
         "height": 1920
+      },
+      {
+        "name": "火花",
+        "src": "./art/星穹铁道/火花_2.webp",
+        "width": 1920,
+        "height": 1772
       },
       {
         "name": "灵砂",
@@ -1271,7 +1295,7 @@
         "name": "白厄",
         "src": "./art/星穹铁道/白厄.webp",
         "width": 1920,
-        "height": 1891
+        "height": 1653
       },
       {
         "name": "白露",
@@ -1335,7 +1359,13 @@
       },
       {
         "name": "绯英",
-        "src": "./art/星穹铁道/绯英.webp",
+        "src": "./art/星穹铁道/绯英_1.webp",
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "name": "绯英",
+        "src": "./art/星穹铁道/绯英_2.webp",
         "width": 1920,
         "height": 1920
       },
@@ -1413,7 +1443,13 @@
       },
       {
         "name": "遐蝶",
-        "src": "./art/星穹铁道/遐蝶.webp",
+        "src": "./art/星穹铁道/遐蝶_1.webp",
+        "width": 1920,
+        "height": 1508
+      },
+      {
+        "name": "遐蝶",
+        "src": "./art/星穹铁道/遐蝶_2.webp",
         "width": 1920,
         "height": 1920
       },
@@ -1455,9 +1491,15 @@
       },
       {
         "name": "阮·梅",
-        "src": "./art/星穹铁道/阮·梅.webp",
+        "src": "./art/星穹铁道/阮·梅_1.webp",
         "width": 1920,
         "height": 1892
+      },
+      {
+        "name": "阮·梅",
+        "src": "./art/星穹铁道/阮·梅_2.webp",
+        "width": 1525,
+        "height": 1920
       },
       {
         "name": "阿兰",
@@ -1485,15 +1527,21 @@
       },
       {
         "name": "风堇",
-        "src": "./art/星穹铁道/风堇.webp",
+        "src": "./art/星穹铁道/风堇_1.webp",
         "width": 1920,
         "height": 1726
+      },
+      {
+        "name": "风堇",
+        "src": "./art/星穹铁道/风堇_2.webp",
+        "width": 1920,
+        "height": 1920
       },
       {
         "name": "飞霄",
         "src": "./art/星穹铁道/飞霄.webp",
         "width": 1920,
-        "height": 1920
+        "height": 1649
       },
       {
         "name": "驭空",
